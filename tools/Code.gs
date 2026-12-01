@@ -13,7 +13,8 @@
 // 파일 이름 규칙 (기존 구조 유지):
 //   index.html -> index.html, archive.json -> archive.json,
 //   YYYY-MM-DD-<slot>.html (예: 2026-12-01-18.html) -> editions/<파일명>,
-//   .jpg/.jpeg/.png/.webp -> assets/<파일명>
+//   .jpg/.jpeg/.png -> assets/<파일명>
+//   (.webp 등 위 목록 밖 확장자는 손대지 않고 아웃박스에 그대로 둔다.)
 //
 // 머리(meta) 자동 주입:
 //   index.html과 editions/*.html을 올릴 때 <head>에 파비콘 3종과 OG/Twitter 카드를 넣는다.
