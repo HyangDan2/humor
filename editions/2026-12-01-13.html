@@ -538,15 +538,26 @@
     font-size: 0.88rem;
   }
 
-  /* Full-width Storyboard Desk Table */
+  /* Full-width Storyboard Desk Table (smooth horizontal scroll, zero column squishing) */
   .desk-table-wrap {
     background: var(--card);
     border: 1px solid var(--rule-soft);
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
     box-shadow: var(--shadow);
+  }
+  .scroll-hint {
+    display: none;
+    font-size: 0.74rem;
+    color: var(--muted);
+    text-align: right;
+    margin: -10px 0 8px;
+    font-weight: 700;
   }
   table {
     width: 100%;
+    min-width: 820px;
     border-collapse: collapse;
     font-size: 0.86rem;
   }
@@ -560,11 +571,56 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink-soft);
+    white-space: nowrap;
   }
   td {
     padding: 12px 14px;
     border-bottom: 1px solid var(--rule-soft);
     vertical-align: middle;
+    white-space: nowrap;
+  }
+  /* Bottom 4-Cut Adaptation Section */
+  .adapt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .adapt-card {
+    background: var(--card);
+    border: 1px solid var(--rule-soft);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+  }
+  .adapt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--rule-soft);
+  }
+  .adapt-title {
+    margin: 0;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 900;
+  }
+  .adapt-cuts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .adapt-cuts li {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 9px 12px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
   }
   tr:last-child td { border-bottom: none; }
   .heat {
@@ -725,24 +781,19 @@
     .lead-grid { grid-template-columns: 1fr; }
     .desk-grid { grid-template-columns: 1fr; }
     .battle-grid { grid-template-columns: 1fr; }
+    .adapt-cuts { grid-template-columns: 1fr; }
+    .scroll-hint { display: block; }
   }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="topbar-inner">
-    <div class="edition-tabs">
-      <span class="edition-pill">08:00 조간</span>
-      <span class="edition-pill active">13:00 점심호</span>
-      <span class="edition-pill">18:00 석간</span>
-      <span class="edition-pill">일 18:00 주간 베스트</span>
-    </div>
+  <div class="topbar-inner" style="justify-content: flex-end;">
     <div class="controls">
       <select class="ctrl-select" id="archiveSelect" aria-label="아카이브 선택">
-        <option value="index.html" selected>2026-12-01 · 13:00 점심호 (최신)</option>
+        <option value="index.html" selected>최신호 바로가기 (LIVE)</option>
       </select>
-      <button class="ctrl-btn" id="themeBtn">다크 모드</button>
     </div>
   </div>
 </div>
@@ -805,9 +856,6 @@
       <div class="quote-box">
         <div class="q-label">베스트 댓글 폭격</div>
         “목줄 안 채우고 밖에서 음쓰 주워 먹을 동안 주인은 뭐 했냐” · “개소리 하는 거 보니 친자식이었나 보네” · “허락 없이 먹었으니 역으로 짬뽕값 청구해라”
-      </div>
-      <div class="cut-box">
-        <strong>썰툰 연출 각:</strong> 1컷 평화로운 짬뽕 완식 → 2컷 현관 앞 말티즈의 빨간 주둥이 클로즈업 → 3컷 불꽃 오라 뿜으며 삿대질하는 견주 → 4컷 “짬뽕값 9,000원부터 내세요” 사이다 반격 컷.
       </div>
       <div class="card-actions">
         <div class="action-group">
@@ -985,6 +1033,7 @@
     <h2>썰툰 제작 데스크 — 오늘의 콘티 픽 매트릭스</h2>
     <span>PRODUCTION MATRIX · SAFETY &amp; HOOKS</span>
   </div>
+  <div class="scroll-hint">← 표를 좌우로 스크롤하세요 →</div>
 
   <section class="desk-table-wrap">
     <table>
@@ -1036,6 +1085,14 @@
       </tbody>
     </table>
   </section>
+
+  <!-- 하단 전용: 4컷 썰툰 각색 콘티 -->
+  <div class="sec-head">
+    <h2>4컷 썰툰 각색 콘티 모음</h2>
+    <span>4-CUT STORYBOARD · READY TO DRAW</span>
+  </div>
+
+  <section class="adapt-grid" id="adaptGrid"></section>
 
   <footer>
     <span>THE HUMOR BRIEF · AUTOMATED K-WEBTOON SSEOL-TOON ARCHIVE</span>
@@ -1216,25 +1273,48 @@
   document.getElementById('mCopyScriptBtn').addEventListener('click', () => copyScript(currentModalId));
   document.getElementById('mCopyPromptBtn').addEventListener('click', () => copyPrompt(currentModalId));
 
-  const themeBtn = document.getElementById('themeBtn');
-  themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    themeBtn.textContent = isDark ? '다크 모드' : '라이트 모드';
-  });
+
 
   document.getElementById('shareBtn').addEventListener('click', () => {
     copyText(location.href, '페이지 링크가 복사되었습니다!');
   });
 
-  // Load archive.json dynamically when hosted on GitHub Pages
+  // Render bottom 4-cut adaptation storyboard cards from STORIES
+  (function renderAdaptations() {
+    const grid = document.getElementById('adaptGrid');
+    if (!grid) return;
+    Object.entries(STORIES).forEach(([id, s], idx) => {
+      const card = document.createElement('article');
+      card.className = 'adapt-card';
+      const cutsHtml = s.conti.map(c => `<li>${c}</li>`).join('');
+      card.innerHTML = `
+        <div class="adapt-head">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="kicker" style="margin:0;">#0${idx + 1}</span>
+            <h3 class="adapt-title">${s.title}</h3>
+            <span class="safety-pill ${s.safetyClass}">${s.safetyText}</span>
+          </div>
+          <div class="action-group">
+            <button class="copy-chip" onclick="copyScript('${id}')">📋 대본 복사</button>
+            <button class="copy-chip" onclick="copyPrompt('${id}')">🎨 프롬프트 복사</button>
+          </div>
+        </div>
+        <ul class="adapt-cuts">${cutsHtml}</ul>
+      `;
+      grid.appendChild(card);
+    });
+  })();
+
+  // Load archive.json dynamically from root or editions/
   (async function loadArchive() {
     const sel = document.getElementById('archiveSelect');
+    const inEditions = location.pathname.includes('/editions/');
+    const prefix = inEditions ? '../' : './';
     sel.addEventListener('change', (e) => {
-      if (e.target.value) location.href = e.target.value;
+      if (e.target.value) location.href = prefix + e.target.value;
     });
     try {
-      const res = await fetch('./archive.json', { cache: 'no-store' });
+      const res = await fetch(prefix + 'archive.json', { cache: 'no-store' });
       if (!res.ok) return;
       const list = await res.json();
       if (!Array.isArray(list) || !list.length) return;
@@ -1243,7 +1323,7 @@
         const opt = document.createElement('option');
         opt.value = item.path;
         opt.textContent = item.label;
-        if (location.pathname.endsWith(item.path) || (item.path === 'index.html' && location.pathname.endsWith('/'))) {
+        if (location.pathname.endsWith(item.path) || (item.path === 'index.html' && !inEditions)) {
           opt.selected = true;
         }
         sel.appendChild(opt);
