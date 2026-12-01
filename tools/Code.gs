@@ -24,7 +24,17 @@
 //   페이지는 다시 넣지 않고 og:url만 실제 주소로 맞춘다. 내용이 그대로인 파일은
 //   빈 커밋을 만들지 않도록 건너뛴다.
 //
-// 커밋 작성자: 모든 커밋은 HD2 <chunxiang2022@gmail.com> 명의로 남는다.
+// archive.json 자동 누적:
+//   이번 주기에 파일이 하나라도 올라가면 rebuildArchiveIndex_가 editions/ 목록을 GitHub에서
+//   다시 읽어 archive.json을 새로 만든다. 첫 항목은 늘 index.html(최신호 바로가기)이고,
+//   각 호는 최신 파일명 순으로 path/label이 붙는다. 슬롯 라벨은 08시 '08:00 조간',
+//   13시 '13:00 점심호', 그 밖의 시각은 '<시>:00 석간'이다.
+//
+// 안전장치:
+//   - LockService.getScriptLock()으로 트리거가 겹쳐도 한 번에 하나만 돈다.
+//   - upsertGitHubFile_는 내용이 같으면 PUT을 보내지 않고, 2xx 응답을 받은 파일만
+//     Drive에서 휴지통으로 보낸다. 실패하면 다음 주기에 다시 시도한다.
+//   - 커밋 작성자: 모든 커밋은 HD2 <chunxiang2022@gmail.com> 명의로 남는다.
 
 var HUMOR_SITE_URL = 'https://hyangdan2.github.io/humor/';
 var HUMOR_TITLE = 'HD2Lab Humor — 날짜별로 모아두는 웃음 아카이브';
@@ -232,6 +242,7 @@ function syncHumorToGitHub() {
 
     var folder = DriveApp.getFolderById(folderId);
     var files = folder.getFiles();
+    var publishedAny = false;
 
     while (files.hasNext()) {
       var file = files.next();
@@ -240,7 +251,7 @@ function syncHumorToGitHub() {
 
       var targetPath = (name === 'index.html' || name === 'archive.json')
         ? name
-        : (name.endsWith('.html') ? 'editions/' + name : 'assets/' + name);
+        : (/\.html$/i.test(name) ? 'editions/' + name : 'assets/' + name);
 
       var blob = file.getBlob();
       var base64Content;
@@ -257,11 +268,44 @@ function syncHumorToGitHub() {
 
       var uploaded = upsertGitHubFile_(owner, repo, targetPath, base64Content, 'Publish ' + name, token);
       // 커밋이 실제로 끝난 파일만 보낸다. 실패하면 다음 트리거 주기에 다시 시도한다.
-      if (uploaded) file.setTrashed(true);
+      if (uploaded) {
+        file.setTrashed(true);
+        publishedAny = true;
+      }
     }
+
+    // 새 호가 하나라도 올라갔으면 archive.json을 editions/ 목록으로 다시 만든다.
+    if (publishedAny) rebuildArchiveIndex_(owner, repo, token);
   } finally {
     lock.releaseLock();
   }
+}
+
+// editions/ 목록을 GitHub에서 다시 읽어 archive.json을 새로 만든다.
+// 첫 항목은 index.html(최신호 바로가기)이고, 각 호는 파일명 내림차순(최신 먼저)이다.
+function rebuildArchiveIndex_(owner, repo, token) {
+  const url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/editions';
+  const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+  const res = UrlFetchApp.fetch(url, { method: 'get', headers: headers, muteHttpExceptions: true });
+
+  const archive = [{ path: 'index.html', label: '최신호 바로가기 (LIVE)' }];
+  if (res.getResponseCode() === 200) {
+    const listed = JSON.parse(res.getContentText());
+    const items = (Array.isArray(listed) ? listed : [])
+      .filter(f => f && typeof f.name === 'string' && f.name.endsWith('.html'))
+      .sort((a, b) => b.name.localeCompare(a.name));
+    items.forEach(f => {
+      const m = f.name.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})\.html$/);
+      const slot = m ? (m[2] === '08' ? '08:00 조간' : m[2] === '13' ? '13:00 점심호' : m[2] + ':00 석간') : '';
+      archive.push({
+        path: 'editions/' + f.name,
+        label: m ? `${m[1]} · ${slot}` : f.name
+      });
+    });
+  }
+
+  const jsonBase64 = Utilities.base64Encode(Utilities.newBlob(JSON.stringify(archive, null, 2)).getBytes());
+  return upsertGitHubFile_(owner, repo, 'archive.json', jsonBase64, 'Update archive.json', token);
 }
 
 // 파일 하나를 만들거나 덮어쓴다. 내용이 같으면 아무 것도 하지 않고(빈 커밋 방지),
