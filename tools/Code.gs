@@ -19,11 +19,20 @@
 // 머리(meta) 자동 주입:
 //   index.html과 editions/*.html을 올릴 때 <head>에 파비콘 3종과 OG/Twitter 카드를 넣는다.
 //   og:url은 index.html이 사이트 루트, 각 호는 그 호 자신의 주소(editions/<파일명>)라서
-//   한 호를 공유하면 그 호 링크로 펼쳐진다. 제목/설명은 그 페이지의 <title>과 meta
-//   description(없으면 본문 첫 부분)에서 뽑고, 없으면 파일 이름 날짜로 대신한다.
+//   한 호를 공유하면 그 호 링크로 펼쳐진다. 설명은 그 페이지의 meta description(없으면
+//   본문 첫 문단)에서 뽑는다.
+//
+// 제목 맨 앞의 날짜·시간·슬롯:
+//   공유 카드만 봐도 신간인지 알 수 있게 og:title/twitter:title을
+//   '[YYYY-MM-DD HH:MM 조간|점심호|석간] HD2Lab Humor — …' 꼴로 만든다.
+//     - editions/YYYY-MM-DD-HH.html: 파일 이름의 날짜와 시각을 그대로 쓴다.
+//       (08시 '조간', 13시 '점심호', 그 밖의 시각은 '<HH>:00 석간')
+//     - index.html: 페이지에 적힌 날짜·슬롯(<title>이나 본문의 '2026년 12월 1일 석간 (18:00)' 등)을
+//       먼저 읽고, 없으면 올리는 순간의 한국 시각으로 정한다.
+//       (05~11시 '08:00 조간', 12~16시 '13:00 점심호', 그 밖은 '18:00 석간')
 //   같은 페이지를 다시 올려도 블록이 겹치지 않고(idempotent), 이미 og:image가 있는
-//   페이지는 다시 넣지 않고 og:url만 실제 주소로 맞춘다. 내용이 그대로인 파일은
-//   빈 커밋을 만들지 않도록 건너뛴다.
+//   페이지는 블록을 다시 넣지 않되 og:title·twitter:title·og:url을 위 규칙의 최신 값으로
+//   갈아 끼운다. 내용이 그대로인 파일은 빈 커밋을 만들지 않도록 건너뛴다.
 //
 // archive.json 자동 누적:
 //   이번 주기에 파일이 하나라도 올라가면 rebuildArchiveIndex_가 editions/ 목록을 GitHub에서
@@ -104,18 +113,108 @@ function humorTruncate(text, max) {
   return cut.replace(/[\s,.;:·…\-–—]+$/, '') + '…';
 }
 
-// 2026-12-01-18.html -> '2026-12-01 18시', 2026-12-01-am.html -> '2026-12-01 AM'
-function humorEditionLabel(name) {
-  var m = /^(\d{4}-\d{2}-\d{2})(?:-([A-Za-z0-9]+))?\.html?$/i.exec(String(name || ''));
-  if (!m) return '';
-  var slot = m[2] ? (/^\d+$/.test(m[2]) ? m[2] + '시' : m[2].toUpperCase()) : '';
-  return m[1] + (slot ? ' ' + slot : '');
+// ---- 제목 열의 날짜·시간·슬롯 ----------------------------------------------
+
+function humorPad2(value) {
+  var n = Number(value);
+  return (n < 10 ? '0' : '') + n;
 }
 
-function humorPageTitle(html, fallback) {
-  var m = /<title[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html || '');
-  var text = m ? humorText(m[1]) : '';
-  return humorTruncate(text || fallback || HUMOR_TITLE, 110);
+// 시각(0~23)을 슬롯으로 묶는다: 05~11시 조간(08:00), 12~16시 점심호(13:00), 그 밖은 석간(18:00).
+function humorSlotForHour(hour) {
+  var h = Number(hour);
+  if (h >= 5 && h <= 11) return { hour: 8, label: '조간' };
+  if (h >= 12 && h <= 16) return { hour: 13, label: '점심호' };
+  return { hour: 18, label: '석간' };
+}
+
+// 스크립트 배포 시간대와 상관없이 한국 시각으로 읽는다.
+function humorKstParts(nowMs) {
+  var ms = (typeof nowMs === 'number' && isFinite(nowMs)) ? nowMs : new Date().getTime();
+  var kst = new Date(ms + 9 * 60 * 60 * 1000);
+  return {
+    date: kst.getUTCFullYear() + '-' + humorPad2(kst.getUTCMonth() + 1) + '-' + humorPad2(kst.getUTCDate()),
+    hour: kst.getUTCHours()
+  };
+}
+
+// <title> 안의 글자. 머리말이 아닌 본문 글자는 humorBodyText로 본다.
+function humorTitleText(html) {
+  var m = /<title[^>]*>([\s\S]*?)<\/title\s*>/i.exec(String(html || ''));
+  return m ? humorText(m[1]) : '';
+}
+
+function humorBodyText(html) {
+  var rest = String(html || '').replace(/[\s\S]*?<body\b[^>]*>/i, ' ');
+  return humorText(rest).slice(0, 4000);
+}
+
+// 글자에서 날짜·시각을 찾는다. 아무것도 없으면 null.
+function humorSlotFromText(text) {
+  var t = String(text || '');
+  var date = /(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(t) ||
+             /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t) ||
+             /(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\./.exec(t);
+  var hour = null;
+  var time = /(\d{1,2})\s*:\s*(\d{2})/.exec(t);
+  if (time) hour = Number(time[1]);
+  var word = /조간|점심호|석간|아침호|오후호/.exec(t);
+  if (hour === null && word) {
+    if (word[0] === '석간') hour = 18;
+    else if (word[0] === '아침호' || word[0] === '조간') hour = 8;
+    else hour = 13;
+  }
+  if (!date && hour === null) return null;
+  return {
+    date: date ? date[1] + '-' + humorPad2(date[2]) + '-' + humorPad2(date[3]) : '',
+    hour: hour
+  };
+}
+
+// index.html: 페이지에 적힌 날짜·슬롯을 먼저 읽고, 없으면 올리는 순간의 한국 시각으로 정한다.
+function humorIndexSlot(html, nowMs) {
+  var now = humorKstParts(nowMs);
+  var found = humorSlotFromText(humorTitleText(html)) ||
+              humorSlotFromText(humorBodyText(html)) || {};
+  var hour = (typeof found.hour === 'number') ? found.hour : now.hour;
+  var slot = humorSlotForHour(hour);
+  return {
+    date: found.date || now.date,
+    time: humorPad2(slot.hour) + ':00',
+    label: slot.label
+  };
+}
+
+// editions/YYYY-MM-DD-HH.html: 파일 이름의 날짜·시각을 그대로 쓴다.
+function humorEditionSlot(name, html, nowMs) {
+  var file = String(name || '');
+  var full = /^(\d{4})-(\d{2})-(\d{2})-(\d{2})\.html?$/i.exec(file);
+  if (full) {
+    var hour = Number(full[4]);
+    return {
+      date: full[1] + '-' + full[2] + '-' + full[3],
+      time: humorPad2(hour) + ':00',
+      label: hour === 8 ? '조간' : hour === 13 ? '점심호' : '석간'
+    };
+  }
+  var dayOnly = /^(\d{4})-(\d{2})-(\d{2})\.html?$/i.exec(file);
+  if (dayOnly) {
+    var slot = humorSlotForHour(humorKstParts(nowMs).hour);
+    return {
+      date: dayOnly[1] + '-' + dayOnly[2] + '-' + dayOnly[3],
+      time: humorPad2(slot.hour) + ':00',
+      label: slot.label
+    };
+  }
+  // 날짜가 없는 이름(memo.html 등)은 페이지에 적힌 날짜를 읽고, 그것도 없으면 지금 시각.
+  return humorIndexSlot(html, nowMs);
+}
+
+// '[2026-12-01 18:00 석간] HD2Lab Humor — …'
+function humorShareTitle(slot) {
+  var s = slot || {};
+  if (!s.date || !s.time || !s.label) return HUMOR_TITLE;
+  return '[' + s.date + ' ' + s.time + ' ' + s.label + '] ' + HUMOR_TITLE;
 }
 
 function humorMetaContent(html, key) {
@@ -174,20 +273,30 @@ function insertHumorHeadLines(html, lines) {
   return html.slice(0, head.index).replace(/[ \t\r\n]*$/, '') + nl + body + nl + tail;
 }
 
-// 이미 있는 og:url을 실제 주소로 맞춘다(속성 순서 무관).
-function retargetHumorOgUrl(html, ogUrl) {
-  if (!ogUrl) return html;
+// <meta> 태그 하나에서 속성값을 읽는다(따옴표 종류 무관).
+function humorTagAttribute(tag, key) {
+  var m = new RegExp('\\b' + key + '\\s*=\\s*["\']([^"\']*)["\']', 'i').exec(String(tag || ''));
+  return m ? m[1] : '';
+}
+
+// 이미 들어 있는 og:title / twitter:title / og:url 을 최신 값으로 갈아 끼운다.
+// 태그 순서·따움표·주변 줄바꿈은 그대로 두고 content 값만 바꾸므로,
+// 값이 같으면 바이트도 그대로다(idempotent).
+function refreshHumorShareMeta(html, ogUrl, title) {
   return html.replace(/<meta\b[^>]*>/gi, function (tag) {
-    if (!/\bproperty\s*=\s*["']og:url["']/i.test(tag)) return tag;
-    if (!/\bcontent\s*=/i.test(tag)) return tag;
-    return tag.replace(/(\bcontent\s*=\s*["'])([^"']*)(["'])/i, function (m, open, value, close) {
-      return value === ogUrl ? m : open + humorAttr(ogUrl) + close;
+    var key = (humorTagAttribute(tag, 'property') || humorTagAttribute(tag, 'name')).toLowerCase();
+    var next = null;
+    if (key === 'og:title' || key === 'twitter:title') next = title;
+    else if (key === 'og:url') next = ogUrl;
+    if (!next) return tag;
+    return tag.replace(/(\bcontent\s*=\s*)(["'])([\s\S]*?)\2/i, function (m, head, quote, value) {
+      return value === next ? m : head + quote + humorAttr(next) + quote;
     });
   });
 }
 
 // share=true: 설명 + 파비콘 + OG/Twitter 블록, share=false: 파비콘만.
-// og:image가 이미 있는 페이지에는 블록을 다시 넣지 않고 og:url만 맞춘다.
+// og:image가 이미 있는 페이지에는 블록을 다시 넣지 않고, 제목·주소만 최신 값으로 맞춘다.
 function ensureHumorHeadMeta(html, share, ogUrl, title, description) {
   if (typeof html !== 'string' || html.indexOf('<head') < 0) return html;
   var hasFavicon = /assets\/favicon\.svg/i.test(html);
@@ -203,17 +312,28 @@ function ensureHumorHeadMeta(html, share, ogUrl, title, description) {
     lines = lines.concat(HUMOR_FAVICON_LINKS);
   }
   var out = lines.length ? insertHumorHeadLines(html, lines) : html;
-  return hasShare ? retargetHumorOgUrl(out, ogUrl) : out;
+  if (!hasShare) return out;
+
+  // 제목 태그가 통으로 빠져 있는 페이지에는 넣어 주고, 나머지는 값만 바꿈다.
+  var missing = [];
+  if (!/property\s*=\s*["']og:title["']/i.test(out)) {
+    missing.push('  <meta property="og:title" content="' + humorAttr(title || HUMOR_TITLE) + '" />');
+  }
+  if (!/name\s*=\s*["']twitter:title["']/i.test(out)) {
+    missing.push('  <meta name="twitter:title" content="' + humorAttr(title || HUMOR_TITLE) + '" />');
+  }
+  if (missing.length) out = insertHumorHeadLines(out, missing);
+  return refreshHumorShareMeta(out, ogUrl, title || HUMOR_TITLE);
 }
 
 // index.html / editions/<파일명>을 올릴 때 쓸, 머리말이 채워진 HTML 바이트.
-// 이미 올바른 블록이 있으면 원본 바이트를 그대로 돌려준다.
-function buildHumorPage(html, path) {
+// 이미 최신 블록이 있으면 원본 바이트를 그대로 돌려준다.
+function buildHumorPage(html, path, nowMs) {
   var isIndex = path === 'index.html';
   var name = path.slice(path.lastIndexOf('/') + 1);
   var ogUrl = isIndex ? HUMOR_SITE_URL : HUMOR_SITE_URL + 'editions/' + name;
-  var label = isIndex ? '' : humorEditionLabel(name);
-  var title = isIndex ? HUMOR_TITLE : humorPageTitle(html, 'HD2Lab Humor — ' + (label || name.replace(/\.html?$/i, '')));
+  var slot = isIndex ? humorIndexSlot(html, nowMs) : humorEditionSlot(name, html, nowMs);
+  var title = humorShareTitle(slot);
   var description = isIndex ? HUMOR_DESCRIPTION : humorPageDescription(html, HUMOR_DESCRIPTION);
   return ensureHumorHeadMeta(html, true, ogUrl, title, description);
 }

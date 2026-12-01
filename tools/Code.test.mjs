@@ -14,15 +14,24 @@ const here = dirname(fileURLToPath(import.meta.url));
 const source = readFileSync(join(here, 'Code.gs'), 'utf8');
 const exported = [
   'HUMOR_SITE_URL',
+  'HUMOR_TITLE',
   'humorText',
   'humorAttr',
   'humorTruncate',
-  'humorEditionLabel',
-  'humorPageTitle',
+  'humorPad2',
+  'humorSlotForHour',
+  'humorKstParts',
+  'humorTitleText',
+  'humorBodyText',
+  'humorSlotFromText',
+  'humorIndexSlot',
+  'humorEditionSlot',
+  'humorShareTitle',
   'humorPageDescription',
   'humorShareMeta',
   'insertHumorHeadLines',
-  'retargetHumorOgUrl',
+  'humorTagAttribute',
+  'refreshHumorShareMeta',
   'ensureHumorHeadMeta',
   'buildHumorPage',
   'syncHumorToGitHub',
@@ -36,6 +45,13 @@ const loadApi = (env = {}) =>
 const api = loadApi();
 const SITE = 'https://hyangdan2.github.io/humor/';
 const OG_IMAGE = 'https://hyangdan2.github.io/humor/assets/og-image.png';
+const BRAND = 'HD2Lab Humor — 날짜별로 모아두는 웃음 아카이브';
+// 2026-12-01 09:12 UTC = 2026-12-01 18:12 KST → 18:00 석간
+const FIXED_NOW = Date.UTC(2026, 11, 1, 9, 12);
+
+// og:title / twitter:title 값 읽기
+const ogTitleOf = (html) => (/<meta property="og:title" content="([^"]*)"/.exec(html) || [])[1];
+const twitterTitleOf = (html) => (/<meta name="twitter:title" content="([^"]*)"/.exec(html) || [])[1];
 
 const page = (head = '', body = '') =>
   '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8" />\n<title>한 줄 유머 모음</title>\n' +
@@ -155,14 +171,16 @@ function createWorld({ files = [], props = PROPS, lock = true, failPut = null, g
 // ---- <head> 주입 ------------------------------------------------------------
 
 test('index.html: 파비콘 3종과 OG/Twitter 카드가 <head>에 들어간다', () => {
-  const out = api.buildHumorPage(page(), 'index.html');
+  const out = api.buildHumorPage(page(), 'index.html', FIXED_NOW);
   assert.match(out, /<link rel="icon" type="image\/svg\+xml" href="\/humor\/assets\/favicon\.svg" \/>/);
   assert.match(out, /<link rel="icon" type="image\/png" sizes="32x32" href="\/humor\/assets\/favicon-32x32\.png" \/>/);
   assert.match(out, /<link rel="apple-touch-icon" sizes="180x180" href="\/humor\/assets\/apple-touch-icon\.png" \/>/);
   assert.match(out, new RegExp(`<meta property="og:url" content="${SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" />`));
   assert.match(out, new RegExp(`<meta property="og:image" content="${OG_IMAGE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" />`));
   assert.match(out, /<meta property="og:type" content="website" \/>/);
-  assert.match(out, /<meta property="og:title" content="HD2Lab Humor/);
+  // 제목은 [날짜 시각 슬롯] + 브랜드
+  assert.equal(ogTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
+  assert.equal(twitterTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
   assert.match(out, /<meta name="twitter:card" content="summary_large_image" \/>/);
   assert.match(out, /<meta name="twitter:image" content="https:\/\/hyangdan2\.github\.io\/humor\/assets\/og-image\.png" \/>/);
   // 헤드 안, </head> 앞
@@ -171,22 +189,70 @@ test('index.html: 파비콘 3종과 OG/Twitter 카드가 <head>에 들어간다'
 });
 
 test('index.html: 두 번 적용해도 결과가 같다 (중복 없음)', () => {
-  const once = api.buildHumorPage(page(), 'index.html');
-  const twice = api.buildHumorPage(once, 'index.html');
+  const once = api.buildHumorPage(page(), 'index.html', FIXED_NOW);
+  const twice = api.buildHumorPage(once, 'index.html', FIXED_NOW);
   assert.equal(twice, once);
   assert.equal(count(once, 'property="og:image"'), 1);
+  assert.equal(count(once, 'property="og:title"'), 1);
+  assert.equal(count(once, 'name="twitter:title"'), 1);
   assert.equal(count(once, 'assets/favicon.svg'), 1);
 });
 
-test('editions: og:url은 그 호 자신의 주소, 제목·설명은 페이지에서 뽑는다', () => {
+test('index.html: 페이지에 적힌 날짜·슬롯을 먼저 읽는다', () => {
+  const html =
+    '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8" />\n' +
+    '<title>THE HUMOR BRIEF — 2026년 12월 1일 점심호 (13:00 · 10선)</title>\n</head>\n' +
+    '<body><p>본문</p></body></html>\n';
+  // 지금 시각(FIXED_NOW=석간)과 상관없이 페이지에 적힌 점심호를 쓴다.
+  const out = api.buildHumorPage(html, 'index.html', FIXED_NOW);
+  assert.equal(ogTitleOf(out), `[2026-12-01 13:00 점심호] ${BRAND}`);
+});
+
+test('index.html: <title>에 날짜가 없으면 본문 글자에서 읽는다', () => {
+  const html =
+    '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8" />\n<title>THE HUMOR BRIEF</title>\n</head>\n' +
+    '<body><header>2026년 11월 30일 (월) · 08:00 KST</header><p>본문</p></body></html>\n';
+  const out = api.buildHumorPage(html, 'index.html', FIXED_NOW);
+  assert.equal(ogTitleOf(out), `[2026-11-30 08:00 조간] ${BRAND}`);
+});
+
+test('index.html: 날짜·슬롯이 없으면 한국 시각으로 슬롯을 정한다 (05~11 조간, 12~16 점심호, 그 밖은 석간)', () => {
+  const html = page();
+  const atKst = (hour, minute = 0) => Date.UTC(2026, 10, 30, hour - 9, minute); // 11-30 KST
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', atKst(5))), `[2026-11-30 08:00 조간] ${BRAND}`);
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', atKst(11, 59))), `[2026-11-30 08:00 조간] ${BRAND}`);
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', atKst(12))), `[2026-11-30 13:00 점심호] ${BRAND}`);
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', atKst(16, 59))), `[2026-11-30 13:00 점심호] ${BRAND}`);
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', atKst(17))), `[2026-11-30 18:00 석간] ${BRAND}`);
+  // 한국 시각 기준 날짜 (UTC로는 아직 11-30 15:30 = KST 12-01 00:30)
+  assert.equal(ogTitleOf(api.buildHumorPage(html, 'index.html', Date.UTC(2026, 10, 30, 15, 30))), `[2026-12-01 18:00 석간] ${BRAND}`);
+});
+
+test('editions: 파일 이름의 날짜·시각으로 제목을 만들고 og:url은 그 호 자신의 주소', () => {
   const body = '<main><h1>오늘의 웃음</h1><p>어제 회사에서 있었던 일이다. 아무도 웃지 않았지만 나는 웃었다.</p></main>';
   const out = api.buildHumorPage(page('', body), 'editions/2026-12-01-18.html');
   assert.match(out, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-18\.html" \/>/);
-  assert.match(out, /<meta property="og:title" content="한 줄 유머 모음" \/>/);
-  assert.match(out, /<meta name="twitter:title" content="한 줄 유머 모음" \/>/);
+  assert.equal(ogTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
+  assert.equal(twitterTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
   assert.match(out, /<meta property="og:description" content="[^"]*어제 회사에서 있었던 일이다/);
   assert.match(out, /<meta name="description" content="[^"]*어제 회사에서 있었던 일이다/);
   assert.match(out, /assets\/apple-touch-icon\.png/);
+});
+
+test('editions: 08시는 조간, 13시는 점심호, 그 밖의 시각은 <HH>:00 석간', () => {
+  const slot = (name) => ogTitleOf(api.buildHumorPage(page(), name));
+  assert.equal(slot('editions/2026-12-01-08.html'), `[2026-12-01 08:00 조간] ${BRAND}`);
+  assert.equal(slot('editions/2026-12-01-13.html'), `[2026-12-01 13:00 점심호] ${BRAND}`);
+  assert.equal(slot('editions/2026-12-01-09.html'), `[2026-12-01 09:00 석간] ${BRAND}`);
+  assert.equal(slot('editions/2026-11-30-21.html'), `[2026-11-30 21:00 석간] ${BRAND}`);
+});
+
+test('editions: 날짜만 있는 이름은 날짜를 쓰고, 슬롯은 지금 시각으로 정한다', () => {
+  const out = api.buildHumorPage(page(), 'editions/2026-11-29.html', FIXED_NOW);
+  assert.equal(ogTitleOf(out), `[2026-11-29 18:00 석간] ${BRAND}`);
+  // 날짜가 없는 이름은 페이지에 적힌 날짜, 없으면 올리는 순간
+  const named = api.buildHumorPage(page('', '<p>memo</p>'), 'editions/memo.html', FIXED_NOW);
+  assert.equal(ogTitleOf(named), `[2026-12-01 18:00 석간] ${BRAND}`);
 });
 
 test('editions: 설명은 내비를 건너뛰고 첫 문단에서 뽑는다', () => {
@@ -195,24 +261,48 @@ test('editions: 설명은 내비를 건너뛰고 첫 문단에서 뽑는다', ()
   assert.match(out, /<meta property="og:description" content="실제로는 이 문단이 설명이 되어야 한다/);
 });
 
-test('editions: <title>이 없으면 파일 이름 날짜로 제목을 채운다', () => {
-  const html = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"></head><body><p>본문</p></body></html>';
-  const out = api.buildHumorPage(html, 'editions/2026-12-01-18.html');
-  assert.match(out, /<meta property="og:title" content="HD2Lab Humor — 2026-12-01 18시" \/>/);
-  assert.match(out, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-18\.html" \/>/);
-  // <title>이 없어도 </head> 앞에 들어간다
-  assert.ok(out.indexOf('og:image') < out.indexOf('</head>'));
+test('editions: 다시 올린 페이지도 og:title·twitter:title·og:url이 최신 규칙으로 갈린다', () => {
+  const old =
+    '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8" />\n<title>THE HUMOR BRIEF — 2026년 12월 1일 오후호 (10선)</title>\n' +
+    '<meta property="og:title" content="THE HUMOR BRIEF — 2026년 12월 1일 오후호 (10선)" />\n' +
+    '<meta property="og:description" content="예전 설명" />\n' +
+    '<meta property="og:url" content="' + SITE + '" />\n' +
+    '<meta property="og:image" content="' + OG_IMAGE + '" />\n' +
+    '<meta name="twitter:title" content="THE HUMOR BRIEF — 2026년 12월 1일 오후호 (10선)" />\n' +
+    '</head>\n<body><p>본문</p></body>\n</html>\n';
+  const out = api.buildHumorPage(old, 'editions/2026-12-01-13.html');
+  assert.equal(ogTitleOf(out), `[2026-12-01 13:00 점심호] ${BRAND}`);
+  assert.equal(twitterTitleOf(out), `[2026-12-01 13:00 점심호] ${BRAND}`);
+  assert.match(out, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-13\.html" \/>/);
+  // 블록은 늘리지 않고, 설명은 그대로 둔다
+  assert.equal(count(out, 'property="og:image"'), 1);
+  assert.equal(count(out, 'property="og:title"'), 1);
+  assert.match(out, /<meta property="og:description" content="예전 설명" \/>/);
+  // 두 번 돌려도 같은 바이트
+  assert.equal(api.buildHumorPage(out, 'editions/2026-12-01-13.html'), out);
 });
 
-test('editions: 이미 og:image가 있으면 블록을 다시 넣지 않고 og:url만 고친다', () => {
-  const head =
+test('index: 예전 고정 제목(og:title·twitter:title)도 최신 날짜·슬롯 제목으로 갈린다', () => {
+  const old =
+    '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<title>THE HUMOR BRIEF — 2026년 12월 1일 석간 (18:00 · 10선)</title>\n' +
+    '<meta property="og:title" content="' + BRAND + '" />\n' +
+    '<meta property="og:url" content="' + SITE + '" />\n' +
     '<meta property="og:image" content="' + OG_IMAGE + '" />\n' +
-    '<meta property="og:url" content="' + SITE + '" />\n';
+    '<meta name="twitter:title" content="' + BRAND + '" />\n' +
+    '</head>\n<body><p>본문</p></body>\n</html>\n';
+  const out = api.buildHumorPage(old, 'index.html', FIXED_NOW);
+  assert.equal(ogTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
+  assert.equal(twitterTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
+  assert.equal(api.buildHumorPage(out, 'index.html', FIXED_NOW), out);
+});
+
+test('메타 블록에 제목 태그만 없으면 제목을 채워 넣는다', () => {
+  const head = '<meta property="og:image" content="' + OG_IMAGE + '" />\n';
   const out = api.buildHumorPage(page(head), 'editions/2026-12-01-18.html');
+  assert.equal(ogTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
+  assert.equal(twitterTitleOf(out), `[2026-12-01 18:00 석간] ${BRAND}`);
   assert.equal(count(out, 'property="og:image"'), 1);
-  assert.match(out, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-18\.html" \/>/);
-  // 파비콘은 없었으므로 채운다
-  assert.match(out, /assets\/favicon\.svg/);
+  assert.equal(count(out, 'assets/favicon.svg'), 1);
   assert.equal(api.buildHumorPage(out, 'editions/2026-12-01-18.html'), out);
 });
 
@@ -233,11 +323,26 @@ test('humorText/humorTruncate: 태그·엔티티를 걷어내고 길이를 자�
   assert.equal(api.humorTruncate('짧음', 120), '짧음');
 });
 
-test('humorEditionLabel: 날짜·슬롯 이름을 사람이 읽는 라벨로', () => {
-  assert.equal(api.humorEditionLabel('2026-12-01-18.html'), '2026-12-01 18시');
-  assert.equal(api.humorEditionLabel('2026-12-01-am.html'), '2026-12-01 AM');
-  assert.equal(api.humorEditionLabel('2026-12-01.html'), '2026-12-01');
-  assert.equal(api.humorEditionLabel('memo.html'), '');
+test('humorSlotForHour/humorSlotFromText: 시각·낱말을 슬롯으로 묶는다', () => {
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(plain(api.humorSlotForHour(8)), { hour: 8, label: '조간' });
+  assert.deepEqual(plain(api.humorSlotForHour(13)), { hour: 13, label: '점심호' });
+  assert.deepEqual(plain(api.humorSlotForHour(18)), { hour: 18, label: '석간' });
+  assert.deepEqual(plain(api.humorSlotFromText('2026년 12월 1일 석간 (18:00 · 10선)')), { date: '2026-12-01', hour: 18 });
+  assert.deepEqual(plain(api.humorSlotFromText('2026-12-01 오후호')), { date: '2026-12-01', hour: 13 });
+  assert.deepEqual(plain(api.humorSlotFromText('2026.11.3. 점심호')), { date: '2026-11-03', hour: 13 });
+  assert.equal(api.humorSlotFromText('그냥 글'), null);
+});
+
+test('humorShareTitle: [날짜 시각 슬롯] 브랜드 형식', () => {
+  assert.equal(api.humorShareTitle({ date: '2026-12-01', time: '08:00', label: '조간' }), `[2026-12-01 08:00 조간] ${BRAND}`);
+  assert.equal(api.humorShareTitle(null), BRAND);
+});
+
+test('humorKstParts: 배포 시간대와 상관없이 한국 날짜·시각으로 읽는다', () => {
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(plain(api.humorKstParts(Date.UTC(2026, 11, 1, 14, 59))), { date: '2026-12-01', hour: 23 });
+  assert.deepEqual(plain(api.humorKstParts(Date.UTC(2026, 11, 1, 15, 0))), { date: '2026-12-02', hour: 0 });
 });
 
 test('humorAttr: 속성값의 따옴표·꺾쇠를 막는다', () => {
@@ -329,7 +434,7 @@ test('sync: 새 호를 파비콘·OG와 함께 editions/에 올리고, 파일을
   assert.match(html, /href="\/humor\/assets\/favicon-32x32\.png"/);
   assert.match(html, /href="\/humor\/assets\/apple-touch-icon\.png"/);
   assert.match(html, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-18\.html" \/>/);
-  assert.match(html, /<meta property="og:title" content="2026-12-01 석간호" \/>/);
+  assert.equal(ogTitleOf(html), `[2026-12-01 18:00 석간] ${BRAND}`);
   assert.match(html, /property="og:image"/);
   assert.equal(published[0].message, 'Publish 2026-12-01-18.html');
   assert.deepEqual(published[0].committer, { name: 'HD2', email: 'chunxiang2022@gmail.com' });
