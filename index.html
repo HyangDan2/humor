@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HUMOR OUTBOX — 썰툰 소재 아카이브</title>
+
+  <meta name="description" content="오늘의 웃음거리를 날짜별로 모아두는 HD2Lab Humor 아카이브. 읽고, 웃고, 필요할 때 꺼내 씁니다." />
+  <link rel="icon" type="image/svg+xml" href="/humor/assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/humor/assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/humor/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HD2Lab" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="HD2Lab Humor — 날짜별로 모아두는 웃음 아카이브" />
+  <meta property="og:description" content="오늘의 웃음거리를 날짜별로 모아두는 HD2Lab Humor 아카이브. 읽고, 웃고, 필요할 때 꺼내 씁니다." />
+  <meta property="og:url" content="https://hyangdan2.github.io/humor/" />
+  <meta property="og:image" content="https://hyangdan2.github.io/humor/assets/og-image.png" />
+  <meta property="og:image:secure_url" content="https://hyangdan2.github.io/humor/assets/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HD2Lab Humor — Every laugh, filed by date. 날짜별로 모아두는 웃음 아카이브." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HD2Lab Humor — 날짜별로 모아두는 웃음 아카이브" />
+  <meta name="twitter:description" content="오늘의 웃음거리를 날짜별로 모아두는 HD2Lab Humor 아카이브. 읽고, 웃고, 필요할 때 꺼내 씁니다." />
+  <meta name="twitter:image" content="https://hyangdan2.github.io/humor/assets/og-image.png" />
+
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #181a1f;
+    --muted: #5c6370;
+    --border: #e3e6ec;
+    --accent: #ff4d4f;
+    --chip-bg: #fff1f0;
+    --chip-text: #cf1322;
+    --box-bg: #f8f9fb;
+  }
+  [data-theme="dark"] {
+    --bg: #111317;
+    --card: #1a1d24;
+    --text: #eceff4;
+    --muted: #9aa3b2;
+    --border: #2a2f3a;
+    --accent: #ff6b6b;
+    --chip-bg: #2f1b1d;
+    --chip-text: #ff8787;
+    --box-bg: #222630;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .2s, color .2s;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .brand span { color: var(--accent); }
+  .meta { font-size: 0.85rem; color: var(--muted); }
+  .toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--box-bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  main {
+    max-width: 820px;
+    margin: 24px auto 96px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .chip {
+    display: inline-block;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .src-link {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .src-link:hover { text-decoration: underline; color: var(--accent); }
+  h2 {
+    margin: 4px 0 10px;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  p { margin: 0 0 12px; font-size: 0.96rem; }
+  .point {
+    background: var(--box-bg);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .point strong { color: var(--accent); }
+  .fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">HUMOR <span>OUTBOX</span></div>
+    <div class="meta">2026-12-01 · 13:00 회차 · 썰툰 소재 5선</div>
+  </div>
+  <button class="toggle-btn" id="themeBtn">다크 모드</button>
+</header>
+
+<main>
+  <article class="card">
+    <div class="card-top">
+      <span class="chip">#01 진상·황당</span>
+      <a class="src-link" href="https://m.ruliweb.com/community/board/300143/read/77559228" target="_blank" rel="noopener">루리웹 유게 원문 ↗</a>
+    </div>
+    <h2>짬뽕 빈 그릇 내놨다가 대참사</h2>
+    <p>현관 밖에 내놓은 짬뽕 빈 그릇을 지나가던 개가 주워 먹고 탈이 나자, 견주가 그릇 내놓은 사람에게 책임을 묻는 황당 썰.</p>
+    <div class="point"><strong>댓글 맛 &amp; 썰툰 각:</strong> "목줄 안 채우고 밖에서 음쓰 먹을 동안 주인은 뭐 했냐", "허락 없이 먹었으니 역으로 짬뽕값 청구해라" 같은 독한 드립을 말풍선으로 바로 꽂기 좋음.</div>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <span class="chip">#02 X발 어그로·키배</span>
+      <a class="src-link" href="https://m.ruliweb.com/community/board/300143/read/77560103" target="_blank" rel="noopener">루리웹 유게 원문 ↗</a>
+    </div>
+    <h2>93만 원에 그물망 파는 현대차 근황</h2>
+    <p>X(트위터)에서 시트백 포켓 그물망 하나가 93만 원인 것처럼 어그로를 끌던 글을 두고 "묶음 패키지(디지털키2·레인센서 등)인데 선동한다"고 저격한 글. 정작 댓글창에선 "그래도 그물망을 옵션 인질로 잡냐" vs "선동에 또 낚이네"로 2차 키배가 터짐.</p>
+    <div class="point"><strong>댓글 맛 &amp; 썰툰 각:</strong> X 특유의 자극적 어그로 → 팩트 체크 → 댓글창 2차전까지 커뮤 생태계 풍자 4컷으로 딱.</div>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <span class="chip">#03 K-아버지 실화</span>
+      <a class="src-link" href="https://m.ruliweb.com/community/board/300143/read/77562978" target="_blank" rel="noopener">루리웹 유게 원문 ↗</a>
+    </div>
+    <h2>우리 아빠 개쳐열받음 진짜;</h2>
+    <p>일주일간 반시체 상태로 버티며 병원 안 가는 아버지를 산책 가자고 꼬셔 강제로 병원에 넣었더니 장염이었고, 링거 맞고 다음 날 살아나자 낄낄대며 "그 의사 돌팔이야"라고 했다는 실화.</p>
+    <div class="point"><strong>댓글 맛 &amp; 썰툰 각:</strong> "병원비 아껴서 리스폰하시려고", "치과 돈 아깝다고 펜치로 이빨 2개 뽑은 아저씨" 등 댓글 괴담까지 엮으면 공감 폭발 시리즈 각.</div>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <span class="chip">#04 결혼식·현실 개그</span>
+      <a class="src-link" href="https://m.ruliweb.com/best/board/300143/read/77563285" target="_blank" rel="noopener">루리웹 유게 원문 ↗</a>
+    </div>
+    <h2>축의금으로 50만 원 박고 옴 ㄷㄷㄷㄷㄷ</h2>
+    <p>친구 결혼식에서 "요즘 밥값 10만 원인데 20 이상 내라" vs "비싼 데 잡은 건 지들 욕심"으로 하객끼리 싸우던 와중, 10년 전 30만 원 받은 글쓴이에게 옆에서 "물가 올라서 50은 해야지"라고 부추겨 결국 홀린 듯 50만 원 꽂고 온 썰.</p>
+    <div class="point"><strong>댓글 맛 &amp; 썰툰 각:</strong> 신랑은 가만히 있는데 하객끼리 인플레이션 계산하며 싸우다 덤탱이 쓰는 개그 구도.</div>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <span class="chip">#05 동네 미스터리</span>
+      <a class="src-link" href="https://m.ruliweb.com/community/board/300143/read/77573824" target="_blank" rel="noopener">루리웹 유게 원문 ↗</a>
+    </div>
+    <h2>현재 난리난 대한민국 노쇼 사건</h2>
+    <p>공사장 복장에 다리를 저는 남자가 빵집에 하루 50개씩 5일치 예약을 걸고 온갖 동네·직장 인증을 늘어놓다 당일 노쇼. 알고 보니 인천·경기권 일대 가게마다 쌩판 남의 번호를 적고 똑같이 테러 중이라는 썰.</p>
+    <div class="point"><strong>댓글 맛 &amp; 썰툰 각:</strong> "수사망 피하려고 다리 저는 연기하는 카이저 소제 아니냐"는 댓글 추리를 패러디 컷으로 꺾기 좋음.</div>
+  </article>
+</main>
+
+<button class="fab" id="shareBtn">링크 복사</button>
+
+<script>
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    themeBtn.textContent = isDark ? '다크 모드' : '라이트 모드';
+  });
+  document.getElementById('shareBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      alert('링크가 복사되었습니다.');
+    } catch {
+      prompt('아래 링크를 복사하세요:', location.href);
+    }
+  });
+</script>
+</body>
+</html>
