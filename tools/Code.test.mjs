@@ -36,7 +36,9 @@ const exported = [
   'buildHumorPage',
   'syncHumorToGitHub',
   'rebuildArchiveIndex_',
-  'upsertGitHubFile_'
+  'upsertGitHubFile_',
+  'validateHumorFeed_',
+  'pullRawFeedFromGitHub'
 ];
 
 const loadApi = (env = {}) =>
@@ -557,4 +559,69 @@ test('rebuildArchiveIndex_는 슬롯 라벨과 경로 규칙을 그대로 쓴다
   assert.match(fn, /'13:00 점심호'/);
   assert.match(fn, /':00 석간'/);
   assert.match(fn, /'editions\/' \+ f\.name/);
+});
+
+test('sync: persistent raw feed is never uploaded or trashed', () => {
+  const file = driveFile('raw_latest.json', { text: '{}' });
+  const world = createWorld({ files: [file] });
+  loadApi(world.env).syncHumorToGitHub();
+  assert.equal(world.puts.length, 0);
+  assert.equal(file.trashed, false);
+});
+
+function feedFixture() {
+  const posts = Array.from({ length: 12 }, (_, i) => ({
+    source: i < 8 ? '디시인사이드 실베' : '아카라이브 베스트',
+    title: 'Story ' + i,
+    url: i < 8 ? 'https://gall.dcinside.com/board/view/?id=dcbest&no=' + i : 'https://arca.live/b/live/' + i,
+    body: 'Sufficient verified text content',
+    top_comments: []
+  }));
+  return { schema_version: 2, updated_kst: '2026-12-03 07:00:00 KST',
+    quality: { status: 'PASS' }, total_count: 12,
+    counts: { dcbest: 8, arcalive: 4, dogdrip: 0 }, posts };
+}
+
+test('raw feed: checks timestamp, actual counts, duplicates and body', () => {
+  const now = Date.parse('2026-12-03T08:00:00+09:00');
+  const f = feedFixture();
+  assert.equal(api.validateHumorFeed_(JSON.stringify(f), now), Date.parse('2026-12-03T07:00:00+09:00'));
+  assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now - 7200000), /timestamp/);
+  f.counts.dcbest = 7;
+  assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now), /distribution/);
+  f.counts.dcbest = 8;
+  f.posts[1].url = f.posts[0].url;
+  assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now), /duplicate/);
+  f.posts[1].url = 'https://gall.dcinside.com/board/view/?id=dcbest&no=1';
+  f.posts[1].body = '';
+  assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now), /candidate/);
+});
+
+test('raw feed: updates in place, does not duplicate or downgrade, releases lock', () => {
+  const now = Date.now();
+  const kst = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 19).replace('T', ' ') + ' KST';
+  const f = feedFixture();
+  f.updated_kst = kst(now - 300000);
+  let incoming = JSON.stringify(f), saved = '', released = 0, writes = 0;
+  const file = { getBlob: () => ({ getDataAsString: () => saved }),
+    setContent: raw => { saved = raw; writes++; } };
+  const folder = { getFilesByName: () => { let n = saved ? 1 : 0; return {
+    hasNext: () => n > 0, next: () => { n--; return file; } }; },
+    createFile: (name, raw) => { assert.equal(name, 'raw_latest.json'); saved = raw; writes++; } };
+  const env = { PropertiesService: { getScriptProperties: () => ({ getProperty: k => PROPS[k] }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock: () => released++ }) },
+    DriveApp: { getFolderById: () => folder },
+    UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => incoming }) } };
+  const a = loadApi(env);
+  a.pullRawFeedFromGitHub();
+  assert.equal(saved, incoming);
+  a.pullRawFeedFromGitHub();
+  assert.equal(writes, 1);
+  f.updated_kst = kst(now - 600000);
+  incoming = JSON.stringify(f);
+  assert.throws(() => a.pullRawFeedFromGitHub(), /older raw feed/);
+  incoming = '{}';
+  assert.throws(() => a.pullRawFeedFromGitHub(), /timestamp/);
+  assert.equal(writes, 1);
+  assert.equal(released, 4);
 });
