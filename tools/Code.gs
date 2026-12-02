@@ -412,7 +412,6 @@ function rebuildArchiveIndex_(owner, repo, token) {
   const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
   const res = UrlFetchApp.fetch(url, { method: 'get', headers: headers, muteHttpExceptions: true });
 
-  if (res.getResponseCode() !== 200) throw new Error('GitHub editions list HTTP ' + res.getResponseCode());
   const archive = [{ path: 'index.html', label: '최신호 바로가기 (LIVE)' }];
   if (res.getResponseCode() === 200) {
     const listed = JSON.parse(res.getContentText());
