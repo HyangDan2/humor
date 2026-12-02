@@ -1,4 +1,7 @@
 import json, os, re, time
+from html import escape
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, parse_qsl
 from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
@@ -14,13 +17,44 @@ EXCLUDE_KW = ["대통령", "민주당", "국힘", "국민의힘", "이재명", "
 def is_clean(title: str) -> bool:
     return not any(k in title for k in EXCLUDE_KW)
 
+def get_response(url, **kwargs):
+    response = requests.get(url, **kwargs)
+    response.raise_for_status()
+    return response
+
+
+def post_key(url):
+    """Stable source identity, ignoring tracking/query parameters."""
+    try:
+        p = urlsplit(url)
+        host = (p.hostname or "").lower()
+        q = dict(parse_qsl(p.query))
+        if p.scheme not in ("http", "https"):
+            return ""
+        if host in ("gall.dcinside.com", "m.dcinside.com"):
+            if q.get("id") and q.get("no", "").isdigit():
+                return "dc:" + q["id"] + ":" + q["no"]
+            m = re.fullmatch(r"/board/([^/]+)/(\d+)/?", p.path)
+            return "dc:" + m[1] + ":" + m[2] if m else ""
+        if host == "arca.live":
+            m = re.fullmatch(r"/b/[^/]+/(\d+)/?", p.path)
+            return "arca:" + m[1] if m else ""
+        if host in ("www.dogdrip.net", "dogdrip.net"):
+            m = re.search(r"/(\d+)/?$", p.path)
+            number = q.get("document_srl", "") or (m[1] if m else "")
+            return "dog:" + number if number.isdigit() else ""
+    except ValueError:
+        return ""
+    return ""
+
+
 def crawl_dcbest(pages=3, limit=35):
     posts = []
     seen = set()
     for page in range(1, pages + 1):
         url = f"https://gall.dcinside.com/board/lists/?id=dcbest&page={page}&_dcbest=1"
         try:
-            r = requests.get(url, headers=HEADERS, timeout=12)
+            r = get_response(url, headers=HEADERS, timeout=12)
             soup = BeautifulSoup(r.text, "html.parser")
             for tr in soup.select("tr.ub-content.us-post"):
                 a = tr.select_one("td.gall_tit a")
@@ -29,16 +63,16 @@ def crawl_dcbest(pages=3, limit=35):
                 title = a.get_text(strip=True)
                 if not title or not is_clean(title):
                     continue
-                href = a.get("href", "")
-                if not href.startswith("http"):
-                    href = "https://gall.dcinside.com" + href
-                if href in seen:
+                href = urljoin(url, a.get("href", ""))
+                if not post_key(href):
                     continue
-                seen.add(href)
+                if post_key(href) in seen:
+                    continue
+                seen.add(post_key(href))
                 # 본문 + 댓글 일부 수집
                 body, comments = "", []
                 try:
-                    pr = requests.get(href, headers=HEADERS, timeout=10)
+                    pr = get_response(href, headers=HEADERS, timeout=10)
                     ps = BeautifulSoup(pr.text, "html.parser")
                     b_el = ps.select_one("div.write_div")
                     if b_el:
@@ -47,8 +81,8 @@ def crawl_dcbest(pages=3, limit=35):
                         ct = c.get_text(" ", strip=True)
                         if ct and len(ct) > 2:
                             comments.append(ct[:180])
-                except Exception:
-                    pass
+                except requests.RequestException as e:
+                    print("detail error:", href, e)
                 posts.append({
                     "source": "디시인사이드 실베",
                     "title": title,
@@ -56,19 +90,20 @@ def crawl_dcbest(pages=3, limit=35):
                     "body": body,
                     "top_comments": comments,
                 })
-                if len(posts) >= limit:
+                if sum(1 for p in posts if len(p["body"]) >= 20) >= limit:
                     return posts
                 time.sleep(0.25)
-        except Exception as e:
+        except requests.RequestException as e:
             print("dcbest err:", e)
     return posts
 
 def crawl_arcalive(limit=15):
     posts = []
+    seen = set()
     try:
-        r = requests.get("https://arca.live/b/live", headers=HEADERS, timeout=12)
+        r = get_response("https://arca.live/b/live", headers=HEADERS, timeout=12)
         soup = BeautifulSoup(r.text, "html.parser")
-        for a in soup.select("a.vrow.column"):
+        for a in soup.select("a.vrow.column, a.vrow"):
             if "notice" in a.get("class", []):
                 continue
             t_el = a.select_one("span.title")
@@ -77,10 +112,14 @@ def crawl_arcalive(limit=15):
             title = t_el.get_text(strip=True)
             if not title or not is_clean(title):
                 continue
-            href = "https://arca.live" + a.get("href", "").split("?")[0]
+            href = urljoin("https://arca.live/b/live", a.get("href", ""))
+            key = post_key(href)
+            if not key or key in seen:
+                continue
+            seen.add(key)
             body, comments = "", []
             try:
-                pr = requests.get(href, headers=HEADERS, timeout=10)
+                pr = get_response(href, headers=HEADERS, timeout=10)
                 ps = BeautifulSoup(pr.text, "html.parser")
                 b_el = ps.select_one("div.fr-view.article-content")
                 if b_el:
@@ -89,8 +128,8 @@ def crawl_arcalive(limit=15):
                     ct = c.get_text(" ", strip=True)
                     if ct and len(ct) > 2:
                         comments.append(ct[:180])
-            except Exception:
-                pass
+            except requests.RequestException as e:
+                print("detail error:", href, e)
             posts.append({
                 "source": "아카라이브 베스트",
                 "title": title,
@@ -101,25 +140,28 @@ def crawl_arcalive(limit=15):
             if len(posts) >= limit:
                 break
             time.sleep(0.25)
-    except Exception as e:
+    except requests.RequestException as e:
         print("arcalive err:", e)
     return posts
 
 def crawl_dogdrip(limit=15):
     posts = []
+    seen = set()
     try:
-        r = requests.get("https://www.dogdrip.net/dogdrip", headers=HEADERS, timeout=12)
+        r = get_response("https://www.dogdrip.net/dogdrip", headers=HEADERS, timeout=12)
         soup = BeautifulSoup(r.text, "html.parser")
-        for a in soup.select("td.title a.ed.link-reset"):
+        for a in soup.select("td.title a.ed.link-reset, td.title a.title, a.ed.link-reset"):
             title = a.get_text(strip=True)
             if not title or not is_clean(title):
                 continue
-            href = a.get("href", "")
-            if not href.startswith("http"):
-                href = "https://www.dogdrip.net" + href
+            href = urljoin("https://www.dogdrip.net/dogdrip", a.get("href", ""))
+            key = post_key(href)
+            if not key or key in seen:
+                continue
+            seen.add(key)
             body, comments = "", []
             try:
-                pr = requests.get(href, headers=HEADERS, timeout=10)
+                pr = get_response(href, headers=HEADERS, timeout=10)
                 ps = BeautifulSoup(pr.text, "html.parser")
                 b_el = ps.select_one("div.document_content, div.rhymix_content")
                 if b_el:
@@ -128,8 +170,8 @@ def crawl_dogdrip(limit=15):
                     ct = c.get_text(" ", strip=True)
                     if ct and len(ct) > 2:
                         comments.append(ct[:180])
-            except Exception:
-                pass
+            except requests.RequestException as e:
+                print("detail error:", href, e)
             posts.append({
                 "source": "개드립 인기글",
                 "title": title,
@@ -140,23 +182,93 @@ def crawl_dogdrip(limit=15):
             if len(posts) >= limit:
                 break
             time.sleep(0.25)
-    except Exception as e:
+    except requests.RequestException as e:
         print("dogdrip err:", e)
     return posts
 
-if __name__ == "__main__":
-    dc = crawl_dcbest(pages=3, limit=35)
-    arca = crawl_arcalive(limit=15)
-    dog = crawl_dogdrip(limit=15)
-    all_posts = dc + arca + dog
+SOURCE_NAMES = {
+    "디시인사이드 실베": "dcbest",
+    "아카라이브 베스트": "arcalive",
+    "개드립 인기글": "dogdrip",
+}
+MIN_USABLE = 11
+MIN_SOURCES = 2
 
-    out = {
-        "updated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST"),
-        "total_count": len(all_posts),
-        "counts": {"dcbest": len(dc), "arcalive": len(arca), "dogdrip": len(dog)},
-        "posts": all_posts,
+
+def published_keys(editions_dir=Path("editions")):
+    keys = set()
+    for path in sorted(editions_dir.glob("*.html"))[-30:]:
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        keys.update(k for a in soup.select("a[href]") if (k := post_key(a["href"])))
+    return keys
+
+
+def build_feed(groups, published, now=None):
+    seen_urls, seen_titles = set(published), set()
+    posts = []
+    counts = {source: 0 for source in SOURCE_NAMES.values()}
+    collected = {source: len(items) for source, items in groups.items()}
+    for source, items in groups.items():
+        for p in items:
+            key = post_key(p.get("url", ""))
+            title = re.sub(r"[^\w]", "", p.get("title", "").casefold())
+            if (not key or not title or key in seen_urls or title in seen_titles
+                    or len(p.get("body", "").strip()) < 20
+                    or SOURCE_NAMES.get(p.get("source")) != source):
+                continue
+            seen_urls.add(key)
+            seen_titles.add(title)
+            posts.append(p)
+            counts[source] += 1
+    if len(posts) < MIN_USABLE or sum(n > 0 for n in counts.values()) < MIN_SOURCES:
+        raise ValueError(f"Feed quality gate failed: collected={collected}, usable={counts}")
+    return {
+        "schema_version": 2,
+        "updated_kst": (now or datetime.now(KST)).strftime("%Y-%m-%d %H:%M:%S KST"),
+        "total_count": len(posts),
+        "counts": counts,
+        "collected_counts": collected,
+        "quality": {"status": "PASS", "min_usable": MIN_USABLE, "min_sources": MIN_SOURCES,
+                    "published_exclusion_count": len(published)},
+        "posts": posts,
     }
-    os.makedirs("raw", exist_ok=True)
-    with open("raw/latest.json", "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
-    print("DONE:", out["updated_kst"], out["counts"])
+
+
+def render_html(feed):
+    sections = []
+    for p in feed["posts"]:
+        comments = "".join("<li>" + escape(c) + "</li>" for c in p["top_comments"])
+        sections.append(
+            '<article><h2><a href="' + escape(p["url"], quote=True) + '">' +
+            escape(p["title"]) + "</a></h2><small>" + escape(p["source"]) +
+            "</small><p>" + escape(p["body"]) + "</p><ul>" + comments + "</ul></article>"
+        )
+    return ('<!doctype html><html lang="ko"><meta charset="utf-8"><title>Humor Raw Feed</title>'
+            '<style>body{font-family:sans-serif;max-width:960px;margin:24px auto;padding:16px}'
+            'article{border-bottom:1px solid #ddd;padding:16px 0}</style>'
+            "<h1>THE HUMOR BRIEF — RAW FEED (" + str(feed["total_count"]) + "건)</h1><p>" +
+            escape(feed["updated_kst"]) + "</p>" + "".join(sections) + "</html>")
+
+
+def write_feed(feed, directory=Path("raw")):
+    # No output is touched until qualification and both serializations succeed.
+    json_text = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"
+    html_text = render_html(feed)
+    directory.mkdir(parents=True, exist_ok=True)
+    for filename, content in (("latest.json", json_text), ("latest.html", html_text)):
+        tmp = directory / (filename + ".tmp")
+        tmp.write_text(content, encoding="utf-8")
+        os.replace(tmp, directory / filename)
+
+
+def main():
+    groups = {"dcbest": crawl_dcbest(pages=3, limit=35),
+              "arcalive": crawl_arcalive(limit=15),
+              "dogdrip": crawl_dogdrip(limit=15)}
+    feed = build_feed(groups, published_keys())
+    write_feed(feed)
+    print("DONE:", feed["updated_kst"], feed["counts"])
+
+
+if __name__ == "__main__":
+    main()
