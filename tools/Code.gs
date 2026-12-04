@@ -342,9 +342,10 @@ function buildHumorPage(html, path, nowMs) {
 
 function installHumorTrigger() {
   ScriptApp.getProjectTriggers().filter(function (t) {
-    return t.getHandlerFunction() === 'syncHumorToGitHub';
+    return ['syncHumorToGitHub', 'pullRawFeedFromGitHub'].indexOf(t.getHandlerFunction()) >= 0;
   }).forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('syncHumorToGitHub').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('pullRawFeedFromGitHub').timeBased().everyMinutes(10).create();
 }
 
 function syncHumorToGitHub() {
@@ -368,6 +369,8 @@ function syncHumorToGitHub() {
     while (files.hasNext()) {
       var file = files.next();
       var name = file.getName(); // 예: index.html, 2026-12-01-18.html
+      // Raw feed is persistent input, never publish it back or trash it.
+      if (name === 'raw_latest.json') continue;
       if (!/\.(html|json|jpe?g|png)$/i.test(name)) continue;
 
       var targetPath = (name === 'index.html' || name === 'archive.json')
@@ -470,4 +473,76 @@ function upsertGitHubFile_(owner, repo, path, base64Content, message, token) {
     throw new Error('GitHub PUT ' + path + ' HTTP ' + putCode + ' ' + String(putRes.getContentText()).slice(0, 200));
   }
   return true;
+}
+
+// ---- GitHub -> Drive: persistent, validated input --------------------------
+function humorFeedTimestamp_(value) {
+  var m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) KST$/.exec(String(value || ''));
+  return m ? Date.parse(m[1] + 'T' + m[2] + '+09:00') : NaN;
+}
+
+function validateHumorFeed_(raw, nowMs) {
+  var feed = JSON.parse(raw);
+  var stamp = humorFeedTimestamp_(feed.updated_kst);
+  if (!isFinite(stamp) || stamp > nowMs + 60000) throw new Error('Invalid feed timestamp');
+  if (feed.schema_version !== 2 || !feed.quality || feed.quality.status !== 'PASS' ||
+      !Array.isArray(feed.posts) || feed.posts.length !== feed.total_count ||
+      feed.posts.length < 11) throw new Error('Unqualified raw feed');
+  var counts = { dcbest: 0, arcalive: 0, dogdrip: 0 };
+  var mapping = { '디시인사이드 실베': 'dcbest', '아카라이브 베스트': 'arcalive', '개드립 인기글': 'dogdrip' };
+  var seen = {};
+  feed.posts.forEach(function (p) {
+    var source = mapping[p.source];
+    if (!source || typeof p.title !== 'string' || !p.title.trim() ||
+        typeof p.body !== 'string' || p.body.trim().length < 20 ||
+        typeof p.url !== 'string' || !/^https?:\/\//.test(p.url) ||
+        seen[p.url]) throw new Error('Invalid or duplicate candidate');
+    seen[p.url] = true;
+    counts[source]++;
+  });
+  if (Object.keys(counts).filter(function (k) { return counts[k] > 0; }).length < 2 ||
+      Object.keys(counts).some(function (k) { return !feed.counts || counts[k] !== feed.counts[k]; }))
+    throw new Error('Invalid source distribution');
+  return stamp;
+}
+
+function pullRawFeedFromGitHub() {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var token = props.getProperty('GITHUB_TOKEN');
+    var owner = props.getProperty('GITHUB_OWNER');
+    var repo = props.getProperty('GITHUB_REPO');
+    var folderId = props.getProperty('RAW_FEED_FOLDER_ID') || props.getProperty('DRIVE_FOLDER_ID');
+    if (!token || !owner || !repo || !folderId) throw new Error('Missing feed sync properties');
+    var res = UrlFetchApp.fetch('https://api.github.com/repos/' + owner + '/' + repo +
+      '/contents/raw/latest.json?ref=main', {
+        method: 'get', headers: { Authorization: 'Bearer ' + token,
+          Accept: 'application/vnd.github.raw+json', 'Cache-Control': 'no-cache' },
+        muteHttpExceptions: true
+      });
+    if (res.getResponseCode() !== 200) throw new Error('Raw feed GET HTTP ' + res.getResponseCode());
+    var raw = res.getContentText('UTF-8');
+    var now = Date.now();
+    var stamp = validateHumorFeed_(raw, now);
+    // A late/manual run must not downgrade an existing newer Drive copy.
+    var folder = DriveApp.getFolderById(folderId);
+    var files = folder.getFilesByName('raw_latest.json');
+    if (files.hasNext()) {
+      var file = files.next();
+      if (files.hasNext()) throw new Error('Duplicate raw_latest.json files; resolve manually');
+      var prior = file.getBlob().getDataAsString('UTF-8');
+      if (prior === raw) return;
+      var previousStamp = NaN;
+      try { previousStamp = validateHumorFeed_(prior, now); } catch (e) { /* replace legacy or invalid data */ }
+      if (isFinite(previousStamp) && previousStamp > stamp) throw new Error('Refusing older raw feed');
+      file.setContent(raw);
+    } else {
+      folder.createFile('raw_latest.json', raw, 'application/json');
+    }
+    console.log('Synced raw_latest.json: ' + new Date(stamp).toISOString());
+  } finally {
+    lock.releaseLock();
+  }
 }
