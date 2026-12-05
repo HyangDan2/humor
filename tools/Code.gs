@@ -632,8 +632,8 @@ function validateHumorFeed_(raw, nowMs) {
   if (feed.schema_version !== 2 || !feed.quality || feed.quality.status !== 'PASS' ||
       !Array.isArray(feed.posts) || feed.posts.length !== feed.total_count ||
       feed.posts.length < 11) throw new Error('Unqualified raw feed');
-  var counts = { dcbest: 0, arcalive: 0, dogdrip: 0 };
-  var mapping = { '디시인사이드 실베': 'dcbest', '아카라이브 베스트': 'arcalive', '개드립 인기글': 'dogdrip' };
+  var counts = { dcbest: 0, arcalive: 0, dogdrip: 0, ruliweb: 0 };
+  var mapping = { '디시인사이드 실베': 'dcbest', '아카라이브 베스트': 'arcalive', '개드립 인기글': 'dogdrip', '루리웹 유머 게시판': 'ruliweb' };
   var seen = {};
   feed.posts.forEach(function (p) {
     var source = mapping[p.source];
@@ -645,7 +645,9 @@ function validateHumorFeed_(raw, nowMs) {
     counts[source]++;
   });
   if (Object.keys(counts).filter(function (k) { return counts[k] > 0; }).length < 2 ||
-      Object.keys(counts).some(function (k) { return !feed.counts || counts[k] !== feed.counts[k]; }))
+      Object.keys(counts).some(function (k) { if (!feed.counts) return true;
+      if (k === 'ruliweb' && counts[k] === 0 && !Object.prototype.hasOwnProperty.call(feed.counts, k)) return false;
+      return counts[k] !== feed.counts[k]; }))
     throw new Error('Invalid source distribution');
   return stamp;
 }

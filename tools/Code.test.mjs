@@ -643,3 +643,19 @@ test('gate: normalized sources match mobile, tracking and comment variants', () 
   assert.equal(api.humorPostIdentity_('https://www.dogdrip.net/dogdrip/123?test=foo'), 'dogdrip:123');
   assert.equal(api.humorPostIdentity_('https://cafe.daum.net/rocksoccer/A/102'), 'daum:rocksoccer:A:102');
 });
+
+test('ruliweb: Apps Script accepts the added source and fails on a wrong source counter', () => {
+  const f = feedFixture();
+  for (let i = 8; i < f.posts.length; i++) {
+    f.posts[i].source = '루리웹 유머 게시판';
+    f.posts[i].url = 'https://bbs.ruliweb.com/community/board/300143/read/' + i;
+  }
+  f.counts.arcalive = 0;
+  f.counts.ruliweb = 4;
+  const now = Date.parse('2026-12-03T08:00:00+09:00');
+  assert.equal(api.validateHumorFeed_(JSON.stringify(f), now), Date.parse('2026-12-03T07:00:00+09:00'));
+  assert.equal(api.humorPostIdentity_(f.posts[8].url),
+    api.humorPostIdentity_('https://m.ruliweb.com/best/board/300143/read/8?p=2'));
+  f.counts.ruliweb = 3;
+  assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now), /distribution/);
+});

@@ -1,7 +1,9 @@
+import argparse
 import json, os, re, time
 from html import escape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, parse_qsl
+from urllib.robotparser import RobotFileParser
 from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
@@ -39,6 +41,9 @@ def post_key(url):
         if host == "arca.live":
             m = re.fullmatch(r"/b/[^/]+/(\d+)/?", p.path)
             return "arca:" + m[1] if m else ""
+        if host in ("ruliweb.com", "bbs.ruliweb.com", "m.ruliweb.com", "www.ruliweb.com"):
+            m = re.fullmatch(r"/(?:[a-zA-Z0-9_-]+/)*board/(\d+)/read/(\d+)/?", p.path)
+            return "ruliweb:" + m[1] + ":" + m[2] if m else ""
         if host in ("www.dogdrip.net", "dogdrip.net"):
             m = re.search(r"/(\d+)/?$", p.path)
             number = q.get("document_srl", "") or (m[1] if m else "")
@@ -186,10 +191,92 @@ def crawl_dogdrip(limit=15):
         print("dogdrip err:", e)
     return posts
 
+RULIWEB_HOME = "https://bbs.ruliweb.com"
+RULIWEB_LIST = RULIWEB_HOME + "/community/board/300143"
+RULIWEB_LABEL = "루리웹 유머 게시판"
+RULIWEB_BOT = "HD2Lab-Humor"
+RULIWEB_HEADERS = {"User-Agent": RULIWEB_BOT + "/1.0 (+https://github.com/HyangDan2/humor)",
+                   "Accept-Language": "ko-KR,ko;q=0.9"}
+
+
+def ruliweb_candidates(html):
+    soup = BeautifulSoup(html, "html.parser")
+    seen = set()
+    selector = "table.board_list_table tr.table_body:not(.notice):not(.other) a.subject_link[href]"
+    for link in soup.select(selector):
+        parsed = urlsplit(urljoin(RULIWEB_LIST, link["href"]))
+        if parsed.hostname != "bbs.ruliweb.com" or not re.fullmatch(r"/community/board/300143/read/\d+/?", parsed.path):
+            continue
+        title = link.get_text(" ", strip=True)
+        if not title or not is_clean(title):
+            continue
+        url = RULIWEB_HOME + parsed.path.rstrip("/")
+        key = post_key(url)
+        if key not in seen:
+            seen.add(key)
+            yield title[:200], url
+
+
+def ruliweb_preview(html):
+    """Use only the site's link-preview text, not article body, comments, or images."""
+    soup = BeautifulSoup(html, "html.parser")
+    meta = soup.select_one('meta[property="og:description"][content], meta[name="description"][content]')
+    if not meta:
+        return ""
+    return re.sub(r"\s+", " ", meta["content"]).strip()[:100]
+
+
+def crawl_ruliweb(limit=12, max_details=24, published=frozenset()):
+    posts = []
+    opts = {"headers": RULIWEB_HEADERS, "timeout": 10, "allow_redirects": False}
+    try:
+        robots = RobotFileParser()
+        rp = get_response(RULIWEB_HOME + "/robots.txt", **opts)
+        if rp.status_code != 200 or not re.search(r"^User-Agent\s*:", rp.text, re.I | re.M):
+            return []
+        robots.parse(rp.text.splitlines())
+        if not robots.can_fetch(RULIWEB_BOT, RULIWEB_LIST):
+            print("ruliweb: board not permitted by robots.txt")
+            return []
+        listing = get_response(RULIWEB_LIST, **opts)
+        if listing.status_code != 200:
+            return []
+        attempted = 0
+        for title, url in ruliweb_candidates(listing.text):
+            if post_key(url) in published or not robots.can_fetch(RULIWEB_BOT, url):
+                continue
+            if attempted == max_details:
+                break
+            attempted += 1
+            time.sleep(max(0.65, robots.crawl_delay(RULIWEB_BOT) or 0))
+            try:
+                detail = get_response(url, **opts)
+                if detail.status_code != 200:
+                    continue
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code in (401, 403, 429):
+                    print("ruliweb: stopping on HTTP", exc.response.status_code)
+                    break
+                continue
+            except requests.RequestException:
+                continue
+            preview = ruliweb_preview(detail.text)
+            if len(preview) < 20 or preview == title or not is_clean(preview):
+                continue
+            posts.append({"source": RULIWEB_LABEL, "title": title, "url": url,
+                          "body": preview, "top_comments": []})
+            if len(posts) == limit:
+                break
+    except requests.RequestException as exc:
+        print("ruliweb:", exc)
+    return posts
+
+
 SOURCE_NAMES = {
     "디시인사이드 실베": "dcbest",
     "아카라이브 베스트": "arcalive",
     "개드립 인기글": "dogdrip",
+    RULIWEB_LABEL: "ruliweb",
 }
 MIN_USABLE = 11
 MIN_SOURCES = 2
@@ -262,12 +349,25 @@ def write_feed(feed, directory=Path("raw")):
 
 
 def main():
-    groups = {"dcbest": crawl_dcbest(pages=3, limit=35),
-              "arcalive": crawl_arcalive(limit=15),
-              "dogdrip": crawl_dogdrip(limit=15)}
-    feed = build_feed(groups, published_keys())
-    write_feed(feed)
-    print("DONE:", feed["updated_kst"], feed["counts"])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true", help="Qualify and print counts without writing any feed")
+    parser.add_argument("--sources", nargs="+", choices=list(SOURCE_NAMES.values()),
+                        help="Run selected sources only; requires --dry-run")
+    args = parser.parse_args()
+    if args.sources and not args.dry_run:
+        parser.error("--sources is only available with --dry-run")
+    published = published_keys()
+    collectors = {"dcbest": crawl_dcbest, "arcalive": crawl_arcalive, "dogdrip": crawl_dogdrip,
+                  "ruliweb": lambda: crawl_ruliweb(published=published)}
+    groups = {}
+    for source in dict.fromkeys(args.sources or collectors):
+        groups[source] = collectors[source]()
+        print("Collected", source, len(groups[source]), flush=True)
+    feed = build_feed(groups, published)
+    if not args.dry_run:
+        write_feed(feed)
+    print(("DRY RUN PASS" if args.dry_run else "DONE") + ":", feed["updated_kst"], feed["counts"],
+          "total:", feed["total_count"], "excluded history identities:", len(published))
 
 
 if __name__ == "__main__":

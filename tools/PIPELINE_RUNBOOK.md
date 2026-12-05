@@ -36,3 +36,9 @@ Offline tests qualify transformations and mock Google interactions; only a real 
 - Before publishing, load up to 30 previous editions from the same GitHub commit. An unreadable history, repeated original post, unsupported story source, stale feed, or slot mismatch leaves all public files unchanged. This mechanical gate detects repeated post identities; Gemini should still reject repeated topics across distinct posts.
 - Publish the dated edition, a derived index, and the rebuilt archive together in one non-forced update of main. If main moves meanwhile, retry on a later invocation after full revalidation. Rejected editions remain in Drive; fixed editions must replace, not duplicate, the corresponding outbox file.
 - Deploy through the existing Apps Script project and leave trigger wiring and script properties intact. Check the deployed source and a no-write rejection of the current legacy feed first. A successful production publication remains unverified until a fresh matching feed actually exists.
+
+## Ruliweb alternate source
+
+- Adds the public Ruliweb humor board as a fourth collector. Use only the clean public board and post URLs, check robots.txt on every run, stop if it disallows access or returns an error, and stop details on 401/403/429. Only the short site-provided preview and original link enter the input, never images or comments.
+- Dry-run: `python scripts/crawl_humor.py --dry-run --sources dcbest ruliweb`. This runs the normal quality and archive checks without writing files or publishing; the scheduled command still uses all configured collectors.
+- Deploy the matching `tools/Code.gs` before enabling the producer on main. Older schema-v2 feeds without a Ruliweb count remain valid if they have no Ruliweb posts. Minimum 11 usable posts across two sources and publication source caps stay unchanged.
