@@ -348,6 +348,118 @@ function installHumorTrigger() {
   ScriptApp.newTrigger('pullRawFeedFromGitHub').timeBased().everyMinutes(10).create();
 }
 
+function humorPostIdentity_(value) {
+  var url = String(value || '').trim().replace(/&(?:amp|#38|#x26);/gi, '&');
+  var m = /^https?:\/\/([a-z0-9.-]+)(\/[^?#\s]*)?(?:\?([^#\s]*))?(?:#[^\s]*)?$/i.exec(url);
+  if (!m) return null;
+  var host = m[1].toLowerCase().replace(/\.$/, '');
+  var path = (m[2] || '/').replace(/\/$/, '');
+  var q = m[3] || '';
+  var id, board;
+  if (/^(?:gall|m)\.dcinside\.com$/.test(host)) {
+    id = /(?:^|&)no=(\d+)(?:&|$)/.exec(q);
+    board = /(?:^|&)id=([a-z0-9_-]+)(?:&|$)/i.exec(q);
+    if (id && board && /(?:^|\/)view\/?$/.test(path)) return 'dcinside:' + board[1].toLowerCase() + ':' + id[1];
+    m = /^\/board\/([a-z0-9_-]+)\/(\d+)$/i.exec(path);
+    if (m) return 'dcinside:' + m[1].toLowerCase() + ':' + m[2];
+  } else if (/^(?:www\.)?arca\.live$/.test(host)) {
+    m = /^\/b\/([a-z0-9_-]+)\/(\d+)$/i.exec(path);
+    if (m) return 'arcalive:' + m[1].toLowerCase() + ':' + m[2];
+  } else if (/^(?:www\.|m\.)?dogdrip\.net$/.test(host)) {
+    m = /^\/(?:[a-z0-9_-]+\/)?(\d+)$/i.exec(path);
+    if (m) return 'dogdrip:' + m[1];
+    m = /(?:^|&)document_srl=(\d+)(?:&|$)/.exec(q);
+    if (m) return 'dogdrip:' + m[1];
+  } else if (/^(?:www\.|m\.)?inven\.co\.kr$/.test(host)) {
+    m = /^\/board\/(?:[a-z0-9_-]+\/)?(\d+)\/(\d+)$/i.exec(path);
+    if (m) return 'inven:' + m[1] + ':' + m[2];
+  } else if (/^(?:m\.)?cafe\.daum\.net$/.test(host)) {
+    m = /^\/([a-z0-9_-]+)\/([a-z0-9_-]+)\/(\d+)(?:\/comments)?$/i.exec(path);
+    if (m) return 'daum:' + m[1].toLowerCase() + ':' + m[2] + ':' + m[3];
+  } else if (/^(?:www\.|m\.|bbs\.)?ruliweb\.com$/.test(host)) {
+    m = /^\/(?:[a-z0-9_-]+\/)*board\/(\d+)\/read\/(\d+)$/i.exec(path);
+    if (m) return 'ruliweb:' + m[1] + ':' + m[2];
+  } else if (/^(?:www\.|m\.)?fmkorea\.com$/.test(host)) {
+    m = /^\/(\d+)$/.exec(path) || /(?:^|&)document_srl=(\d+)(?:&|$)/.exec(q);
+    if (m) return 'fmkorea:' + m[1];
+  } else if (/^(?:www\.|m\.|web\.)?humoruniv\.com$/.test(host)) {
+    m = /(?:^|&)number=(\d+)(?:&|$)/.exec(q);
+    board = /(?:^|&)table=([a-z0-9_-]+)(?:&|$)/i.exec(q);
+    if (m && /\/(?:read|read\.html)$/.test(path)) return 'humoruniv:' + (board ? board[1].toLowerCase() : 'pds') + ':' + m[1];
+  }
+  return null;
+}
+
+function humorEditionPosts_(html, strict) {
+  var tags = String(html).replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .match(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi) || [];
+  var cards = [], all = [];
+  tags.forEach(function (tag) {
+    var hrefMatch = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
+    var href = hrefMatch && (hrefMatch[1] || hrefMatch[2]);
+    if (!/^https?:\/\//i.test(href || '')) return;
+    var id = humorPostIdentity_(href);
+    var classMatch = /\sclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
+    var classes = (classMatch ? classMatch[1] || classMatch[2] || '' : '').split(/\s+/);
+    if (classes.indexOf('orig-link') !== -1) {
+      if (strict && !id) throw new Error('Unsupported story source');
+      if (id) cards.push(id);
+    }
+    if (id) all.push(id);
+  });
+  if (!strict) return Array.from(new Set(all));
+  if (cards.length !== 11 || new Set(cards).size !== 11) throw new Error('Expected 11 distinct story links');
+  var actual = new Set(cards);
+  if (all.some(function (id) { return !actual.has(id); })) throw new Error('Source links differ between edition views');
+  return cards;
+}
+
+function qualifyHumorEdition_(html, feedPosts, history) {
+  var posts = humorEditionPosts_(html, true);
+  var feedMatches = 0, counts = Object.create(null);
+  posts.forEach(function (id) {
+    if (history.has(id)) throw new Error('Story repeated from recent editions');
+    if (feedPosts.has(id)) feedMatches++;
+    var source = id.split(':')[0];
+    counts[source] = (counts[source] || 0) + 1;
+    if (counts[source] > (source === 'humoruniv' ? 2 : 4)) throw new Error('Edition source cap exceeded: ' + source);
+  });
+  if (feedMatches < 6 || feedMatches > 9) throw new Error('Expected 6–9 links from the current feed; got ' + feedMatches);
+  return posts;
+}
+
+function humorGit_(base, token, path, method, payload, raw, allowMissing) {
+  var params = { method: method, headers: {
+    Authorization: 'Bearer ' + token,
+    Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    'Cache-Control': 'no-cache'
+  }, muteHttpExceptions: true };
+  if (payload != null) { params.contentType = 'application/json'; params.payload = JSON.stringify(payload); }
+  var response = UrlFetchApp.fetch(base + path, params);
+  var status = response.getResponseCode();
+  if (allowMissing && status === 404) return null;
+  if (status < 200 || status >= 300) throw new Error('GitHub ' + method.toUpperCase() + ' ' + path.split('?')[0] + ' HTTP ' + status);
+  return raw ? response.getContentText('UTF-8') : JSON.parse(response.getContentText());
+}
+
+// The final non-forced ref update is the only step that changes public files.
+function publishHumorBatch_(base, token, parent, baseTree, files, label) {
+  var entries = Object.keys(files).map(function (path) {
+    var blob = humorGit_(base, token, '/git/blobs', 'post', {
+      content: Utilities.base64Encode(files[path]), encoding: 'base64'
+    });
+    return { path: path, mode: '100644', type: 'blob', sha: blob.sha };
+  });
+  var tree = humorGit_(base, token, '/git/trees', 'post', { base_tree: baseTree, tree: entries });
+  var identity = { name: 'HD2', email: 'chunxiang2022@gmail.com' };
+  var commit = humorGit_(base, token, '/git/commits', 'post', {
+    message: 'Publish qualified Humor edition ' + label, tree: tree.sha, parents: [parent], author: identity, committer: identity
+  });
+  var updated = humorGit_(base, token, '/git/refs/heads/main', 'patch', { sha: commit.sha, force: false });
+  if (!updated.object || updated.object.sha !== commit.sha) throw new Error('Publish ref update not confirmed');
+}
+
 function syncHumorToGitHub() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
@@ -357,49 +469,81 @@ function syncHumorToGitHub() {
     var owner = props.getProperty('GITHUB_OWNER');
     var repo = props.getProperty('GITHUB_REPO');
     var folderId = props.getProperty('DRIVE_FOLDER_ID');
-    [['GITHUB_TOKEN', token], ['GITHUB_OWNER', owner], ['GITHUB_REPO', repo], ['DRIVE_FOLDER_ID', folderId]]
-      .forEach(function (pair) {
-        if (!pair[1]) throw new Error('Missing property: ' + pair[0]);
-      });
-
+    if (!token || !owner || !repo || !folderId) throw new Error('Missing publication properties');
     var folder = DriveApp.getFolderById(folderId);
-    var files = folder.getFiles();
-    var publishedAny = false;
-
+    var files = folder.getFiles(), candidates = Object.create(null), assets = Object.create(null);
     while (files.hasNext()) {
-      var file = files.next();
-      var name = file.getName(); // 예: index.html, 2026-12-01-18.html
-      // Raw feed is persistent input, never publish it back or trash it.
-      if (name === 'raw_latest.json') continue;
-      if (!/\.(html|json|jpe?g|png)$/i.test(name)) continue;
-
-      var targetPath = (name === 'index.html' || name === 'archive.json')
-        ? name
-        : (/\.html$/i.test(name) ? 'editions/' + name : 'assets/' + name);
-
-      var blob = file.getBlob();
-      var base64Content;
-      if (targetPath === 'index.html' || targetPath.indexOf('editions/') === 0) {
-        // 올리는 순간 파비콘·OG가 빠진 페이지가 라이브에 나가지 않게 여기서 채운다.
-        var html = blob.getDataAsString('UTF-8');
-        var patched = buildHumorPage(html, targetPath);
-        base64Content = patched === html
-          ? Utilities.base64Encode(blob.getBytes())
-          : Utilities.base64Encode(Utilities.newBlob(patched, 'text/html', name).getBytes());
-      } else {
-        base64Content = Utilities.base64Encode(blob.getBytes());
+      var file = files.next(), name = file.getName();
+      if (/^\d{4}-\d{2}-\d{2}-(?:08|13|18)\.html$/.test(name)) {
+        if (candidates[name]) throw new Error('Duplicate outbox edition name');
+        candidates[name] = file;
+      } else if (/^\d{4}-\d{2}-\d{2}-(?:08|13|18)[a-z0-9_.-]*\.(?:jpe?g|png)$/i.test(name)) {
+        if (assets[name]) throw new Error('Duplicate outbox asset name');
+        assets[name] = file;
       }
-
-      var uploaded = upsertGitHubFile_(owner, repo, targetPath, base64Content, 'Publish ' + name, token);
-      // 커밋이 실제로 끝난 파일만 보낸다. 실패하면 다음 트리거 주기에 다시 시도한다.
-      if (uploaded) {
-        file.setTrashed(true);
-        publishedAny = true;
-      }
+      // index.html, archive.json and raw_latest.json are never trusted outbox inputs.
     }
+    var names = Object.keys(candidates).sort();
+    if (!names.length) return;
+    var now = Date.now();
+    var locations = DriveApp.getFolderById(props.getProperty('RAW_FEED_FOLDER_ID') || folderId)
+      .getFilesByName('raw_latest.json');
+    if (!locations.hasNext()) throw new Error('Missing Drive raw feed');
+    var raw = locations.next().getBlob().getDataAsString('UTF-8');
+    if (locations.hasNext()) throw new Error('Duplicate Drive raw feed');
+    var stamp = validateHumorFeed_(raw, now);
+    if (stamp > now || now - stamp > 2 * 3600000) throw new Error('Stale or future Drive raw feed');
 
-    // 새 호가 하나라도 올라갔으면 archive.json을 editions/ 목록으로 다시 만든다.
-    if (publishedAny) rebuildArchiveIndex_(owner, repo, token);
+    var base = 'https://api.github.com/repos/' + owner + '/' + repo;
+    var parent = humorGit_(base, token, '/git/ref/heads/main', 'get').object.sha;
+    var pinned = '?ref=' + encodeURIComponent(parent);
+    if (raw !== humorGit_(base, token, '/contents/raw/latest.json' + pinned, 'get', null, true))
+      throw new Error('Drive feed differs from GitHub main');
+    var listed = humorGit_(base, token, '/contents/editions' + pinned, 'get', null, false, true) || [];
+    if (!Array.isArray(listed) || listed.length >= 1000) throw new Error('Incomplete edition history listing');
+    var historyNames = listed.filter(function (f) { return f.type === 'file' && /^[a-zA-Z0-9_.-]+\.html$/.test(f.name); })
+      .map(function (f) { return f.name; }).sort().reverse();
+    var candidateName = names[names.length - 1];
+    if (historyNames.indexOf(candidateName) !== -1) return; // immutable published edition; no overwrite
+    var slot = Date.parse(candidateName.slice(0, 10) + 'T' + candidateName.slice(11, 13) + ':00:00+09:00');
+    if (!isFinite(slot) || slot > now || now - slot > 2 * 3600000 || stamp < slot - 2 * 3600000 ||
+        (historyNames.length && candidateName < historyNames[0])) throw new Error('Edition outside current slot');
+
+    var html = candidates[candidateName].getBlob().getDataAsString('UTF-8');
+    var declared = humorSlotFromText(humorTitleText(html));
+    if (!declared || declared.date !== candidateName.slice(0, 10) || declared.hour !== Number(candidateName.slice(11, 13)))
+      throw new Error('Edition title does not match filename slot');
+    var feedPosts = new Set(JSON.parse(raw).posts.map(function (p) { return humorPostIdentity_(p.url); }).filter(Boolean));
+    qualifyHumorEdition_(html, feedPosts, new Set());
+    var history = new Set();
+    historyNames.slice(0, 30).forEach(function (name) {
+      var page = humorGit_(base, token, '/contents/editions/' + name + pinned, 'get', null, true);
+      var ids = humorEditionPosts_(page, false);
+      if (!ids.length) throw new Error('Unreadable story history: ' + name);
+      ids.forEach(function (id) { history.add(id); });
+    });
+    qualifyHumorEdition_(html, feedPosts, history);
+
+    var target = 'editions/' + candidateName;
+    var tree = humorGit_(base, token, '/git/commits/' + parent, 'get').tree.sha;
+    var archive = [{ path: 'index.html', label: '최신호 바로가기 (LIVE)' }];
+    historyNames.concat(candidateName).sort().reverse().forEach(function (name) {
+      var m = /^(\d{4}-\d{2}-\d{2})-(\d{2})\.html$/.exec(name);
+      var slotLabel = m && (m[2] === '08' ? '08:00 조간' : m[2] === '13' ? '13:00 점심호' : m[2] + ':00 석간');
+      archive.push({ path: 'editions/' + name, label: m ? m[1] + ' · ' + slotLabel : name });
+    });
+    var batch = {};
+    batch[target] = Utilities.newBlob(buildHumorPage(html, target, slot)).getBytes();
+    batch['index.html'] = Utilities.newBlob(buildHumorPage(html, 'index.html', slot)).getBytes();
+    batch['archive.json'] = Utilities.newBlob(JSON.stringify(archive, null, 2)).getBytes();
+    var chosenAssets = Object.keys(assets).filter(function (name) {
+      return name.indexOf(candidateName.slice(0, -5)) === 0 && html.indexOf('assets/' + name) !== -1;
+    });
+    chosenAssets.forEach(function (name) { batch['assets/' + name] = assets[name].getBlob().getBytes(); });
+    publishHumorBatch_(base, token, parent, tree, batch, candidateName);
+    // A confirmed commit is required even to clean up the selected outbox files.
+    candidates[candidateName].setTrashed(true);
+    chosenAssets.forEach(function (name) { assets[name].setTrashed(true); });
   } finally {
     lock.releaseLock();
   }

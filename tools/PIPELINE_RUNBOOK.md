@@ -28,3 +28,11 @@
 ## Verification boundaries
 
 Offline tests qualify transformations and mock Google interactions; only a real successful crawler run, Drive readback and Gemini edition qualify end to end. Source site markup and access may change; failed quality gate requires operator diagnosis, not lowering thresholds or bypassing access restrictions.
+
+## Publication gate (Apps Script)
+
+- The Drive outbox must contain a dated edition (08/13/18 KST) with a matching title and exactly 11 primary story anchors (`class="orig-link"`); table and modal links must not introduce new posts. Gemini keeps generating the edition. An outbox `index.html` or `archive.json` is not an input to production.
+- A single persistent Drive feed must exactly match the current immutable GitHub snapshot, be schema v2/PASS, and be at most two hours old. 6–9 of the edition’s 11 story identities must be in that feed. At most four stories per community and two from Humoruniv are allowed.
+- Before publishing, load up to 30 previous editions from the same GitHub commit. An unreadable history, repeated original post, unsupported story source, stale feed, or slot mismatch leaves all public files unchanged. This mechanical gate detects repeated post identities; Gemini should still reject repeated topics across distinct posts.
+- Publish the dated edition, a derived index, and the rebuilt archive together in one non-forced update of main. If main moves meanwhile, retry on a later invocation after full revalidation. Rejected editions remain in Drive; fixed editions must replace, not duplicate, the corresponding outbox file.
+- Deploy through the existing Apps Script project and leave trigger wiring and script properties intact. Check the deployed source and a no-write rejection of the current legacy feed first. A successful production publication remains unverified until a fresh matching feed actually exists.
