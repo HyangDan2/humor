@@ -35,6 +35,9 @@ const exported = [
   'ensureHumorHeadMeta',
   'buildHumorPage',
   'syncHumorToGitHub',
+  'humorPostIdentity_',
+  'humorEditionPosts_',
+  'qualifyHumorEdition_',
   'rebuildArchiveIndex_',
   'upsertGitHubFile_',
   'validateHumorFeed_',
@@ -418,121 +421,6 @@ test('rebuildArchiveIndex_: 목록이 배열이 아니어도 죽지 않고, 같�
 
 // ---- syncHumorToGitHub 통합 ------------------------------------------------
 
-test('sync: 새 호를 파비콘·OG와 함께 editions/에 올리고, 파일을 비우고, archive.json을 만든다', () => {
-  const file = driveFile('2026-12-01-18.html', {
-    text: edition('2026-12-01 석간호', '지나가던 개가 짬뽕 국물을 먹고 난리가 났다는 이야기. 아무도 웃지 않았다.')
-  });
-  const world = createWorld({
-    files: [file],
-    repo: { 'editions/2026-12-01-13.html': b64(edition('2026-12-01 점심호', '점심에 있었던 일. 길게 쓰지 않으면 설명이 되지 않는다.')) }
-  });
-
-  loadApi(world.env).syncHumorToGitHub();
-
-  const published = world.puts.filter((p) => p.path === 'editions/2026-12-01-18.html');
-  assert.equal(published.length, 1);
-  const html = unb64(published[0].content);
-  assert.match(html, /href="\/humor\/assets\/favicon\.svg"/);
-  assert.match(html, /href="\/humor\/assets\/favicon-32x32\.png"/);
-  assert.match(html, /href="\/humor\/assets\/apple-touch-icon\.png"/);
-  assert.match(html, /<meta property="og:url" content="https:\/\/hyangdan2\.github\.io\/humor\/editions\/2026-12-01-18\.html" \/>/);
-  assert.equal(ogTitleOf(html), `[2026-12-01 18:00 석간] ${BRAND}`);
-  assert.match(html, /property="og:image"/);
-  assert.equal(published[0].message, 'Publish 2026-12-01-18.html');
-  assert.deepEqual(published[0].committer, { name: 'HD2', email: 'chunxiang2022@gmail.com' });
-
-  assert.equal(file.trashed, true, '커밋이 끝난 파일만 비운다');
-
-  const archive = JSON.parse(unb64(world.commit('archive.json')));
-  assert.deepEqual(archive, [
-    { path: 'index.html', label: '최신호 바로가기 (LIVE)' },
-    { path: 'editions/2026-12-01-18.html', label: '2026-12-01 · 18:00 석간' },
-    { path: 'editions/2026-12-01-13.html', label: '2026-12-01 · 13:00 점심호' }
-  ]);
-  assert.equal(world.released(), 1, '락은 반드시 풀린다');
-});
-
-test('sync: 내용이 같은 파일은 다시 올리지 않지만 이미 반영됐으므로 비운다', () => {
-  const html = edition('2026-12-01 석간호', '이미 올라간 호. 다시 올려도 커밋이 생기면 안 된다.');
-  const finalized = api.buildHumorPage(html, 'editions/2026-12-01-18.html');
-  const file = driveFile('2026-12-01-18.html', { text: html });
-  const world = createWorld({
-    files: [file],
-    repo: { 'editions/2026-12-01-18.html': b64(finalized) }
-  });
-
-  loadApi(world.env).syncHumorToGitHub();
-
-  assert.deepEqual(world.puts.map((p) => p.path), ['archive.json'], '같은 호는 빈 커밋을 만들지 않는다');
-  assert.equal(file.trashed, true);
-});
-
-test('sync: 올리다 실패하면 파일을 비우지 않고 다음 주기에 다시 시도한다', () => {
-  const file = driveFile('2026-12-01-18.html', { text: edition('석간', '실패하면 비우면 안 된다. 다음 주기에 다시 올라가야 한다.') });
-  const world = createWorld({ files: [file], failPut: (path) => (path.startsWith('editions/') ? 500 : 0) });
-
-  assert.throws(() => loadApi(world.env).syncHumorToGitHub(), /GitHub PUT editions\/2026-12-01-18\.html HTTP 500/);
-  assert.equal(file.trashed, false);
-  assert.equal(world.commit('archive.json'), undefined, '하나도 못 올렸으면 archive.json도 건드리지 않는다');
-  assert.equal(world.released(), 1);
-});
-
-test('sync: GET이 200/404가 아니면 덮어쓰기를 시도하지 않고 멈춘다', () => {
-  const file = driveFile('2026-12-01-18.html', { text: edition('석간', '조회가 실패하면 쓰지 않는다.') });
-  const world = createWorld({ files: [file], getFail: (path) => (path === 'editions/2026-12-01-18.html' ? 502 : 0) });
-
-  assert.throws(() => loadApi(world.env).syncHumorToGitHub(), /GitHub GET editions\/2026-12-01-18\.html HTTP 502/);
-  assert.equal(world.puts.length, 0);
-  assert.equal(file.trashed, false);
-});
-
-test('sync: 자산(.png)은 assets/로 바이트 그대로 올라간다 (meta 주입 없음)', () => {
-  const bytes = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  const file = driveFile('2026-12-01-18.png', { bytes });
-  const world = createWorld({ files: [file] });
-
-  loadApi(world.env).syncHumorToGitHub();
-
-  const asset = world.puts.find((p) => p.path === 'assets/2026-12-01-18.png');
-  assert.ok(asset);
-  assert.deepEqual([...Buffer.from(asset.content, 'base64')], bytes);
-  assert.equal(asset.message, 'Publish 2026-12-01-18.png');
-  assert.equal(file.trashed, true);
-});
-
-test('sync: index.html/archive.json은 루트에 그대로, .webp 등은 무시한다', () => {
-  const index = driveFile('index.html', { text: page('', '<p>오늘의 모음. 인덱스도 머리말이 채워져 올라간다.</p>') });
-  const archive = driveFile('archive.json', { text: JSON.stringify([{ path: 'index.html', label: 'LIVE' }]) });
-  const webp = driveFile('clip.webp', { bytes: [1, 2, 3] });
-  const world = createWorld({ files: [index, archive, webp] });
-
-  loadApi(world.env).syncHumorToGitHub();
-
-  const paths = world.puts.map((p) => p.path);
-  assert.ok(paths.includes('index.html'));
-  assert.ok(paths.includes('archive.json'));
-  assert.ok(!paths.includes('assets/clip.webp'));
-  assert.equal(unb64(world.puts.find((p) => p.path === 'index.html').content).includes('/humor/assets/favicon.svg'), true);
-  assert.equal(webp.trashed, false);
-});
-
-test('sync: 트리거가 겹쳐 락을 못 잡으면 아무 것도 하지 않는다', () => {
-  const file = driveFile('2026-12-01-18.html', { text: edition('석간', '락이 없으면 기다리지 않고 이번 주기는 넘긴다.') });
-  const world = createWorld({ files: [file], lock: false });
-
-  loadApi(world.env).syncHumorToGitHub();
-
-  assert.equal(world.puts.length, 0);
-  assert.equal(world.gets.length, 0);
-  assert.equal(file.trashed, false);
-});
-
-test('sync: 스크립트 속성이 비면 무엇이 빠졌는지 알려준다', () => {
-  const world = createWorld({ props: { ...PROPS, GITHUB_TOKEN: '' } });
-  assert.throws(() => loadApi(world.env).syncHumorToGitHub(), /Missing property: GITHUB_TOKEN/);
-  assert.equal(world.released(), 1);
-});
-
 // ---- 정적 확인 -------------------------------------------------------------
 
 test('upsertGitHubFile_는 author/committer를 HD2로 보낸다 (정적 확인)', () => {
@@ -540,16 +428,6 @@ test('upsertGitHubFile_는 author/committer를 HD2로 보낸다 (정적 확인)'
   assert.match(fn, /name: 'HD2', email: 'chunxiang2022@gmail\.com'/);
   assert.match(fn, /committer: identity/);
   assert.match(fn, /author: identity/);
-});
-
-test('syncHumorToGitHub은 락을 잡고, 올린 뒤에만 archive.json을 다시 만든다 (정적 확인)', () => {
-  const fn = /function syncHumorToGitHub\(\)[\s\S]*?\n}/.exec(source)[0];
-  assert.match(fn, /LockService\.getScriptLock\(\)/);
-  assert.match(fn, /lock\.tryLock\(/);
-  assert.match(fn, /finally\s*\{[\s\S]*lock\.releaseLock\(\)/);
-  assert.match(fn, /if \(publishedAny\) rebuildArchiveIndex_\(owner, repo, token\)/);
-  // 업로드 루프가 끝난 다음에 재구성한다
-  assert.ok(fn.indexOf('while (files.hasNext())') < fn.indexOf('rebuildArchiveIndex_('));
 });
 
 test('rebuildArchiveIndex_는 슬롯 라벨과 경로 규칙을 그대로 쓴다 (정적 확인)', () => {
@@ -624,4 +502,144 @@ test('raw feed: updates in place, does not duplicate or downgrade, releases lock
   assert.throws(() => a.pullRawFeedFromGitHub(), /timestamp/);
   assert.equal(writes, 1);
   assert.equal(released, 4);
+});
+
+const NOW = Date.parse('2026-12-03T08:30:00+09:00');
+const NAME = '2026-12-03-08.html';
+const CANDIDATE_URLS = [
+  ...feedFixture().posts.slice(0, 4).map(p => p.url),
+  ...feedFixture().posts.slice(8, 12).map(p => p.url),
+  'https://inven.co.kr/board/webzine/2097/101',
+  'https://m.cafe.daum.net/rocksoccer/A/102/comments',
+  'https://m.humoruniv.com/board/read.html?table=pds&number=103'
+];
+function storyHtml(urls = CANDIDATE_URLS) {
+  return page('', urls.map(url => '<a class="orig-link" href="' + url + '">원문</a>').join(''))
+    .replace('한 줄 유머 모음', 'THE HUMOR BRIEF — 2026년 12월 3일 조간 (08:00 · 11선)');
+}
+function batchWorld({ raw = JSON.stringify(feedFixture()), githubRaw = raw, html = storyHtml(),
+  history = {}, fail = '', candidate = true, duplicate = false, lock = true } = {}) {
+  const files = [
+    driveFile('index.html', { text: 'must not publish' }),
+    driveFile('archive.json', { text: 'must not publish' }),
+    driveFile('raw_latest.json', { text: raw })
+  ];
+  const out = driveFile(NAME, { text: html });
+  if (candidate) files.push(out);
+  const reqs = [], changes = [], blobs = {};
+  const iter = list => { let i = 0; return { hasNext: () => i < list.length, next: () => list[i++] }; };
+  let archiveTree, released = 0;
+  const env = {
+    ...createWorld().env,
+    Date: class extends Date { static now() { return NOW; }},
+    DriveApp: { getFolderById: () => ({
+      getFiles: () => iter(files),
+      getFilesByName: name => iter(files.filter(f => f.getName() === name).concat(duplicate ? files.filter(f => f.getName() === name) : []))
+    }) },
+    LockService: { getScriptLock: () => ({ tryLock: () => lock, releaseLock: () => released++ }) },
+    UrlFetchApp: { fetch: (url, opts) => {
+      const suffix = String(url).split('/repos/owner/repo')[1];
+      reqs.push([opts.method, suffix]);
+      const reply = (status, value, text = false) => ({ getResponseCode: () => status, getContentText: () => text ? value : JSON.stringify(value) });
+      if (fail && suffix.includes(fail)) return reply(409, {});
+      const body = opts.payload ? JSON.parse(opts.payload) : null;
+      if (suffix === '/git/ref/heads/main') return reply(200, { object: { sha: 'parent' } });
+      if (suffix === '/contents/raw/latest.json?ref=parent') return reply(200, githubRaw, true);
+      if (suffix === '/contents/editions?ref=parent') return reply(200, Object.keys(history).map(name => ({ name, type: 'file' })));
+      if (suffix.startsWith('/contents/editions/')) return reply(200, history[suffix.split('/').at(-1).split('?')[0]], true);
+      if (suffix === '/git/commits/parent') return reply(200, { tree: { sha: 'base-tree' } });
+      if (suffix === '/git/blobs') { const sha = 'blob' + Object.keys(blobs).length; blobs[sha] = unb64(body.content); return reply(201, { sha }); }
+      if (suffix === '/git/trees') { archiveTree = body; return reply(201, { sha: 'batch-tree' }); }
+      if (suffix === '/git/commits') {
+        assert.deepEqual(body.parents, ['parent']); assert.equal(body.tree, 'batch-tree');
+        return reply(201, { sha: 'batch-commit' });
+      }
+      if (suffix === '/git/refs/heads/main') { changes.push(body); return reply(200, { object: { sha: body.sha } }); }
+      throw new Error('Unmocked endpoint: ' + suffix);
+    }}
+  };
+  return { env, reqs, changes, files, out, released: () => released,
+    result: () => Object.fromEntries(archiveTree.tree.map(f => [f.path, blobs[f.sha]])) };
+}
+
+test('gate: legacy feed or no candidate cannot change index, archive or edition', () => {
+  for (const options of [{ raw: '{"updated_kst":"2026-12-03 02:51:24 KST","posts":[]}' }, { candidate: false }]) {
+    const w = batchWorld(options), invoke = loadApi(w.env).syncHumorToGitHub;
+    if (options.raw) assert.throws(invoke, /Unqualified raw feed/); else invoke();
+    assert.deepEqual(w.reqs, []);
+    assert.equal(w.files.some(f => f.trashed), false);
+    assert.equal(w.released(), 1);
+  }
+});
+test('gate: stale, future, and duplicate Drive feed blocked before any network write', () => {
+  for (const [stamp, duplicate, error] of [
+    ['2026-12-03 06:29:59 KST',false,/Stale/],
+    ['2026-12-03 08:30:30 KST',false,/future/],
+    ['2026-12-03 07:00:00 KST',true,/Duplicate Drive/]
+  ]) {
+    const w = batchWorld({ raw: JSON.stringify({ ...feedFixture(), updated_kst: stamp }), duplicate });
+    assert.throws(loadApi(w.env).syncHumorToGitHub, error);
+    assert.deepEqual(w.reqs, []);
+    assert.equal(w.out.trashed, false);
+  }
+});
+test('gate: different Drive/main bytes, wrong slot, and unsupported story source all fail closed', () => {
+  for (const [options, error] of [
+    [{ githubRaw: '{}' }, /differs/],
+    [{ html: storyHtml().replace('조간 (08:00','석간 (18:00') }, /filename slot/],
+    [{ html: storyHtml([...CANDIDATE_URLS.slice(0,10),'https://unknown.test/article/103']) }, /Unsupported/],
+    [{ html: storyHtml().replace('2026년 12월 3일', '2026년 12월 4일') }, /filename slot/]
+  ]) {
+    const w = batchWorld(options);
+    assert.throws(loadApi(w.env).syncHumorToGitHub, error);
+    assert.ok(w.reqs.every(([method]) => method === 'get'));
+    assert.equal(w.out.trashed, false);
+  }
+});
+test('gate: cap, normalized duplicates, insufficient feed membership and unreadable history all fail', () => {
+  const moreArca = [...CANDIDATE_URLS.slice(0,10),'https://arca.live/b/other/500'];
+  const duplicate = [...CANDIDATE_URLS.slice(0,10), CANDIDATE_URLS[0] + '&track=x'];
+  const tooFew = CANDIDATE_URLS.map((u,i) => i < 4 ? 'https://gall.dcinside.com/board/view/?id=dcbest&no=' + (400+i) : u);
+  const history = '2026-12-02-18.html';
+  for (const [options, error] of [
+    [{ html: storyHtml(moreArca) }, /source cap/],
+    [{ html: storyHtml(duplicate) }, /distinct/],
+    [{ html: storyHtml(tooFew) }, /6–9/],
+    [{ history: { [history]: '<html>cannot parse</html>' } }, /Unreadable/],
+    [{ history: { [history]: '<a href="https://cafe.daum.net/rocksoccer/A/102?from=x">old</a>' } }, /repeated/]
+  ]) {
+    const w = batchWorld(options);
+    assert.throws(loadApi(w.env).syncHumorToGitHub, error);
+    assert.ok(w.reqs.every(([method]) => method === 'get'));
+    assert.equal(w.out.trashed, false);
+  }
+});
+test('gate: index, archive and edition share one non-forced ref update; outbox cannot override them', () => {
+  const history = { '2026-12-02-18.html': '<a href="https://dogdrip.net/99999">old</a>' };
+  const w = batchWorld({ history });
+  loadApi(w.env).syncHumorToGitHub();
+  assert.deepEqual(w.changes, [{ sha: 'batch-commit', force: false }]);
+  const out = w.result();
+  assert.equal(ogTitleOf(out['editions/' + NAME]), '[2026-12-03 08:00 조간] ' + BRAND);
+  assert.match(out['index.html'], /property="og:url" content="https:\/\/hyangdan2.github.io\/humor\/"/);
+  assert.match(out['index.html'], /class="orig-link"/);
+  assert.deepEqual(JSON.parse(out['archive.json']).map(e => e.path), ['index.html','editions/' + NAME,'editions/2026-12-02-18.html']);
+  assert.equal(w.out.trashed, true);
+  assert.equal(w.files.slice(0,3).some(f => f.trashed), false);
+});
+test('gate: ref rejection or lock contention does not dispose the candidate', () => {
+  const w = batchWorld({ fail: '/git/refs/heads/main' });
+  assert.throws(loadApi(w.env).syncHumorToGitHub, /PATCH.*409/);
+  assert.deepEqual(w.changes, []);
+  assert.equal(w.out.trashed, false);
+  const locked = batchWorld({ lock: false });
+  loadApi(locked.env).syncHumorToGitHub();
+  assert.deepEqual(locked.reqs, []);
+  assert.equal(locked.out.trashed, false);
+});
+test('gate: normalized sources match mobile, tracking and comment variants', () => {
+  assert.equal(api.humorPostIdentity_('https://m.dcinside.com/board/dcbest/123'),
+    api.humorPostIdentity_('https://gall.dcinside.com/board/view/?id=dcbest&amp;no=123'));
+  assert.equal(api.humorPostIdentity_('https://www.dogdrip.net/dogdrip/123?test=foo'), 'dogdrip:123');
+  assert.equal(api.humorPostIdentity_('https://cafe.daum.net/rocksoccer/A/102'), 'daum:rocksoccer:A:102');
 });
