@@ -25,6 +25,13 @@
 - Compare actual source links and story topics against at least the most recent 30 available editions (use archive.json and edition pages); normalize source URL tracking parameters. If the required history cannot be read, do not claim deduplication succeeded. Exclude already published stories and duplicates; if this leaves too few, skip instead of silently reusing stories.
 - Keep the existing HTML template, image/asset workflow and edition filenames. Write only complete qualifying editions to the existing outbox. Do not rename, delete, or overwrite raw_latest.json. Report chosen sources and counts, feed timestamp, and whether all checks passed.
 
+## Crawler runner (Server-HQ self-hosted)
+
+- The source sites reject GitHub-hosted runner addresses (arca.live 403, dogdrip 403), so the `crawl` job can leave from the Server-HQ machine (Raspberry Pi 5, aarch64, Python 3.11.2). The `test` job stays on ubuntu-latest.
+- Register the runner once on that machine against HyangDan2/humor with the custom label `humor-crawl`: humor → Settings → Actions → Runners → New self-hosted runner, run `./config.sh --url https://github.com/HyangDan2/humor --labels humor-crawl`, then `sudo ./svc.sh install && sudo ./svc.sh start` so it restarts with the server.
+- Switch the job by setting the repository variable `HUMOR_CRAWL_RUNS_ON` to `["self-hosted","humor-crawl"]` (Settings → Secrets and variables → Actions → Variables). Unset it to return the job to ubuntu-latest. Do not hard-code a self-hosted label in `runs-on` while no runner is online; the job would queue and never start.
+- The crawl job uses the runner's own `python3` (a local venv when available) because arm64 setup-python is not guaranteed on that machine; only the `test` job uses actions/setup-python.
+
 ## Verification boundaries
 
 Offline tests qualify transformations and mock Google interactions; only a real successful crawler run, Drive readback and Gemini edition qualify end to end. Source site markup and access may change; failed quality gate requires operator diagnosis, not lowering thresholds or bypassing access restrictions.

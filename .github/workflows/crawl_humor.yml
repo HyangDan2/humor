@@ -39,16 +39,44 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    # The crawl has to leave from a host the source sites accept (Server-HQ,
+    # self-hosted runner). Set the repository variable HUMOR_CRAWL_RUNS_ON to a
+    # JSON label array once that runner is online, e.g.
+    #   ["self-hosted", "humor-crawl"]
+    # Until then, and whenever the variable is unset, this job stays on
+    # GitHub-hosted runners. Do not put a bare self-hosted label here without a
+    # live runner: queued jobs would then wait for a runner that never arrives.
+    runs-on: ${{ fromJSON(vars.HUMOR_CRAWL_RUNS_ON || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Set up Python (GitHub-hosted)
+        if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install requests beautifulsoup4
+      - name: Prepare crawler interpreter and dependencies
+        run: |
+          set -euo pipefail
+          if [ "${RUNNER_ENVIRONMENT:-github-hosted}" = "self-hosted" ]; then
+            # Server-HQ runs Raspberry Pi OS (aarch64, Python 3.11): use the
+            # interpreter the machine already has instead of downloading one.
+            python3 -m venv .venv 2>/dev/null || true
+            if [ -x .venv/bin/python ]; then
+              PY=.venv/bin/python
+            else
+              PY=python3
+            fi
+            if ! "$PY" -m pip install --quiet --disable-pip-version-check requests beautifulsoup4; then
+              "$PY" -m pip install --quiet --disable-pip-version-check --user --break-system-packages requests beautifulsoup4
+            fi
+          else
+            python -m pip install --quiet --disable-pip-version-check requests beautifulsoup4
+            PY=python
+          fi
+          echo "PYTHON_BIN=$PY" >> "$GITHUB_ENV"
       - name: Crawl and validate candidate feed
-        run: python scripts/crawl_humor.py
+        run: $PYTHON_BIN scripts/crawl_humor.py
       - name: Commit and push validated feed
         run: |
           git config user.name "humor-brief-bot"
