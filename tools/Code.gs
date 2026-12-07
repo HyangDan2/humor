@@ -338,6 +338,78 @@ function buildHumorPage(html, path, nowMs) {
   return ensureHumorHeadMeta(html, true, ogUrl, title, description);
 }
 
+// ---- KST crawl dispatch (opt-in; publishing is still handled separately) ---
+function humorCrawlWindow_(nowMs) {
+  var kst = new Date(nowMs + 9 * 3600000);
+  var minute = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+  // 07:15–07:35 / 12:15–12:35 / 17:15–17:35 KST.
+  var windows = [[435, '08'], [735, '13'], [1035, '18']];
+  for (var i = 0; i < windows.length; i++) {
+    var start = windows[i][0];
+    if (minute >= start && minute < start + 20) {
+      return { hour: windows[i][1], key: humorKstParts(nowMs).date + '-' + windows[i][1] };
+    }
+  }
+  return null;
+}
+
+function installHumorCrawlTrigger() {
+  var handler = 'dispatchHumorCrawl';
+  if (!ScriptApp.getProjectTriggers().some(function (t) {
+    return t.getHandlerFunction() === handler;
+  })) ScriptApp.newTrigger(handler).timeBased().everyMinutes(5).create();
+}
+
+function dispatchHumorCrawl() {
+  var slot = humorCrawlWindow_(Date.now());
+  if (!slot) return 'outside_window';
+  var props = PropertiesService.getScriptProperties();
+  var enabled = (props.getProperty('HUMOR_CRAWL_SLOTS') || '').split(',').map(function (s) { return s.trim(); });
+  if (enabled.indexOf(slot.hour) < 0) return 'disabled';
+  var token = props.getProperty('GITHUB_ACTIONS_TOKEN');
+  var owner = props.getProperty('GITHUB_OWNER');
+  var repo = props.getProperty('GITHUB_REPO');
+  if (!token || !owner || !repo) return 'missing_configuration';
+
+  // Do not contend with the publication and Drive pull handlers' script lock.
+  // Install this trigger from one owner account. The shared slot state also
+  // prevents a second dispatch after a response is lost.
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(0)) return 'busy';
+  try {
+    var current = humorCrawlWindow_(Date.now());
+    if (!current || current.key !== slot.key) return 'outside_window';
+    var key = 'HUMOR_CRAWL_LAST_' + slot.hour;
+    if ((props.getProperty(key) || '').split(':')[0] === slot.key) return 'already_attempted';
+    // Reserve before sending. A timeout can mean GitHub accepted the POST;
+    // don't automatically send it again. Manual dispatch remains available.
+    props.setProperty(key, slot.key + ':attempted');
+    var url = 'https://api.github.com/repos/' + encodeURIComponent(owner) + '/' +
+      encodeURIComponent(repo) + '/actions/workflows/crawl_humor.yml/dispatches';
+    var code;
+    try {
+      code = UrlFetchApp.fetch(url, {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        followRedirects: false,
+        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28' },
+        payload: JSON.stringify({ ref: 'main' })
+      }).getResponseCode();
+    } catch (_) {
+      props.setProperty(key, slot.key + ':unknown');
+      throw new Error('Humor crawl dispatch outcome unknown for ' + slot.key + '; check Actions before retrying.');
+    }
+    if (code !== 204 && code !== 200) {
+      props.setProperty(key, slot.key + ':http_' + code);
+      throw new Error('Humor crawl dispatch HTTP ' + code + ' for ' + slot.key);
+    }
+    props.setProperty(key, slot.key + ':accepted');
+    return 'accepted';
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 // ---- Drive -> GitHub -------------------------------------------------------
 
 function installHumorTrigger() {
