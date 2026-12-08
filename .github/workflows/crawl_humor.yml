@@ -3,7 +3,7 @@ name: Crawl Humor Raw Feed
 on:
   schedule:
     # KST 06:45, 11:45, 16:45; allow time for Drive sync before publication
-    - cron: '45 21,2,7 * * *'
+    - cron: '17,53 21,2,7 * * *'
   workflow_dispatch:
   pull_request:
     paths:
@@ -46,10 +46,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install requests beautifulsoup4
+      - name: Freshness guard (skip schedule if recent PASS within 90m)
+        id: freshness
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          out_path = os.environ["GITHUB_OUTPUT"]
+          p = Path("raw/latest.json")
+          skip = False
+          reason = "raw/latest.json not found"
+          if p.exists():
+              try:
+                  data = json.loads(p.read_text(encoding="utf-8"))
+                  status = (data.get("quality") or {}).get("status")
+                  updated_str = data.get("updated_kst", "")
+                  if status == "PASS" and updated_str:
+                      kst = timezone(timedelta(hours=9))
+                      dt_str = updated_str.replace(" KST", "").strip()
+                      updated_dt = datetime.strptime(dt_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=kst)
+                      age = datetime.now(kst) - updated_dt
+                      if age <= timedelta(minutes=90):
+                          skip = True
+                          reason = f"Fresh PASS feed exists (updated_kst={updated_str}, age={age})"
+                      else:
+                          reason = f"Feed is stale (updated_kst={updated_str}, age={age})"
+                  else:
+                      reason = f"Feed quality not PASS or missing updated_kst (status={status})"
+              except Exception as exc:
+                  reason = f"Failed to parse raw/latest.json: {exc}"
+          print(reason)
+          skip_val = "true" if skip else "false"
+          with open(out_path, "a", encoding="utf-8") as f:
+              f.write(f"skip={skip_val}\n")
+          EOF
+        
+      - if: steps.freshness.outputs.skip != 'true'
+        run: python -m pip install requests beautifulsoup4
       - name: Crawl and validate candidate feed
+        if: steps.freshness.outputs.skip != 'true'
         run: python scripts/crawl_humor.py
       - name: Commit and push validated feed
+        if: steps.freshness.outputs.skip != 'true'
         run: |
           git config user.name "humor-brief-bot"
           git config user.email "bot@users.noreply.github.com"
