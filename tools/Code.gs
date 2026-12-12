@@ -348,6 +348,51 @@ function installHumorTrigger() {
   ScriptApp.newTrigger('pullRawFeedFromGitHub').timeBased().everyMinutes(10).create();
 }
 
+// ---- 수집 시작: GitHub 예약 대신 Apps Script 시계 트리거 ---------------------
+// GitHub Actions의 schedule은 몇 시간씩 늦거나 빠질 수 있어서, 08/13/18시 호 직전에
+// 2시간 안쪽의 피드가 없는 일이 잦았다. 그래서 07/12/17시 무렵(±15분)에 이 함수가
+// 수집 워크플로를 workflow_dispatch로 직접 시작한다. GitHub schedule은 예비로 남긴다.
+// GITHUB_TOKEN에 humor 저장소 Actions: Read and write 권한이 추가로 필요하다.
+function triggerHumorCrawl() {
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty('GITHUB_TOKEN');
+  var owner = props.getProperty('GITHUB_OWNER');
+  var repo = props.getProperty('GITHUB_REPO');
+  if (!token || !owner || !repo) throw new Error('Missing crawl dispatch properties');
+  var url = 'https://api.github.com/repos/' + owner + '/' + repo +
+    '/actions/workflows/crawl_humor.yml/dispatches';
+  var params = { method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28' },
+    payload: JSON.stringify({ ref: 'main' }) };
+  var last = '';
+  for (var attempt = 0; attempt < 3; attempt++) {
+    if (attempt) Utilities.sleep(attempt * 5000);
+    var code;
+    try {
+      code = UrlFetchApp.fetch(url, params).getResponseCode();
+    } catch (e) {
+      last = String(e);
+      continue; // 일시적인 네트워크/서버 오류만 다시 시도
+    }
+    if (code === 204) return;
+    last = 'Crawl dispatch HTTP ' + code;
+    if (code < 500) break; // 401/403/404 등은 권한·설정 문제라 재시도해도 같다
+  }
+  throw new Error(last || 'Crawl dispatch failed');
+}
+
+// 한 번만 실행: triggerHumorCrawl 트리거만 지우고 07/12/17시(한국 시각) 무렵 매일 세 개를 다시 건다.
+function installHumorCrawlTriggers() {
+  ScriptApp.getProjectTriggers().filter(function (t) {
+    return t.getHandlerFunction() === 'triggerHumorCrawl';
+  }).forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  [7, 12, 17].forEach(function (hour) {
+    ScriptApp.newTrigger('triggerHumorCrawl').timeBased().everyDays(1)
+      .atHour(hour).nearMinute(0).inTimezone('Asia/Seoul').create();
+  });
+}
+
 function humorPostIdentity_(value) {
   var url = String(value || '').trim().replace(/&(?:amp|#38|#x26);/gi, '&');
   var m = /^https?:\/\/([a-z0-9.-]+)(\/[^?#\s]*)?(?:\?([^#\s]*))?(?:#[^\s]*)?$/i.exec(url);
