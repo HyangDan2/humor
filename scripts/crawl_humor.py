@@ -279,6 +279,8 @@ SOURCE_NAMES = {
     RULIWEB_LABEL: "ruliweb",
 }
 MIN_USABLE = 11
+RETRY_SOURCES = ("dcbest", "ruliweb")
+RETRY_DELAY_SECONDS = 30
 MIN_SOURCES = 2
 
 
@@ -362,6 +364,12 @@ def main():
     groups = {}
     for source in dict.fromkeys(args.sources or collectors):
         groups[source] = collectors[source]()
+        # Only DCBest and Ruliweb have yielded usable posts since 2026-12-06, so the
+        # two-source gate fails whenever either one has a passing hiccup. Retry those once.
+        if source in RETRY_SOURCES and not any(len(p.get("body", "").strip()) >= 20 for p in groups[source]):
+            print("Retrying", source, "after an empty result", flush=True)
+            time.sleep(RETRY_DELAY_SECONDS)
+            groups[source] = collectors[source]()
         print("Collected", source, len(groups[source]), flush=True)
     feed = build_feed(groups, published)
     if not args.dry_run:
