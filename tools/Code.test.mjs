@@ -41,7 +41,10 @@ const exported = [
   'rebuildArchiveIndex_',
   'upsertGitHubFile_',
   'validateHumorFeed_',
-  'pullRawFeedFromGitHub'
+  'pullRawFeedFromGitHub',
+  'humorCrawlWindow_',
+  'installHumorCrawlTrigger',
+  'dispatchHumorCrawl'
 ];
 
 const loadApi = (env = {}) =>
@@ -658,4 +661,87 @@ test('ruliweb: Apps Script accepts the added source and fails on a wrong source 
     api.humorPostIdentity_('https://m.ruliweb.com/best/board/300143/read/8?p=2'));
   f.counts.ruliweb = 3;
   assert.throws(() => api.validateHumorFeed_(JSON.stringify(f), now), /distribution/);
+});
+
+const crawlTick = (h, m, day = 7) => Date.UTC(2026, 11, day, h - 9, m);
+
+test('crawl windows use KST and close before Gemini starts', () => {
+  for (const [hour, name] of [[7, '08'], [12, '13'], [17, '18']]) {
+    assert.equal(api.humorCrawlWindow_(crawlTick(hour, 14)), null);
+    assert.equal(api.humorCrawlWindow_(crawlTick(hour, 15)).key, '2026-12-07-' + name);
+    assert.equal(api.humorCrawlWindow_(crawlTick(hour, 34)).hour, name);
+    assert.equal(api.humorCrawlWindow_(crawlTick(hour, 35)), null);
+  }
+});
+
+function dispatchWorld({ enabled = '08,13,18', token = 'actions', status = 204, lock = true } = {}) {
+  const state = new Map(Object.entries({ ...PROPS, HUMOR_CRAWL_SLOTS: enabled, GITHUB_ACTIONS_TOKEN: token }));
+  const requests = [];
+  let now = crawlTick(7, 16);
+  let released = 0;
+  const instance = loadApi({
+    Date: class extends Date { static now() { return now; } },
+    PropertiesService: { getScriptProperties: () => ({
+      getProperty: (key) => state.get(key), setProperty: (key, value) => state.set(key, value)
+    }) },
+    LockService: { getUserLock: () => ({ tryLock: () => lock, releaseLock: () => released++ }) },
+    UrlFetchApp: { fetch: (url, params) => {
+      requests.push({ url, params, reserved: state.get('HUMOR_CRAWL_LAST_08') });
+      if (status === 'timeout') throw new Error('secret error detail');
+      return { getResponseCode: () => status };
+    } }
+  });
+  return { run: instance.dispatchHumorCrawl, state, requests, tick: (h,m,d) => { now = crawlTick(h,m,d); }, released: () => released };
+}
+
+test('active crawl dispatches main once per KST slot, using dedicated credentials', () => {
+  const w = dispatchWorld();
+  assert.equal(w.run(), 'accepted');
+  assert.equal(w.run(), 'already_attempted');
+  assert.equal(w.requests.length, 1);
+  const req = w.requests[0];
+  assert.equal(req.url, 'https://api.github.com/repos/owner/repo/actions/workflows/crawl_humor.yml/dispatches');
+  assert.equal(req.params.headers.Authorization, 'Bearer actions');
+  assert.deepEqual(JSON.parse(req.params.payload), { ref: 'main' });
+  assert.equal(req.reserved, '2026-12-07-08:attempted');
+  w.tick(7, 16, 8);
+  assert.equal(w.run(), 'accepted');
+  w.tick(12, 19, 8);
+  assert.equal(w.run(), 'accepted');
+  assert.equal(w.released(), 4);
+});
+
+test('disabled slot, outside window, missing token and busy lock do not dispatch', () => {
+  const disabled = dispatchWorld({ enabled: '13' });
+  const missing = dispatchWorld({ token: '' });
+  const busy = dispatchWorld({ lock: false });
+  assert.equal(disabled.run(), 'disabled');
+  assert.equal(missing.run(), 'missing_configuration');
+  assert.equal(busy.run(), 'busy');
+  disabled.tick(18, 0);
+  assert.equal(disabled.run(), 'outside_window');
+  for (const w of [disabled, missing, busy]) assert.equal(w.requests.length, 0);
+});
+
+test('failed and ambiguous POSTs never repeat or expose credential details', () => {
+  for (const [status, error, stored] of [[403, /HTTP 403/, 'http_403'], ['timeout', /outcome unknown/, 'unknown']]) {
+    const w = dispatchWorld({ status });
+    assert.throws(w.run, error);
+    assert.equal(w.run(), 'already_attempted');
+    assert.equal(w.state.get('HUMOR_CRAWL_LAST_08'), '2026-12-07-08:' + stored);
+    assert.equal(w.requests.length, 1);
+  }
+});
+
+test('crawl trigger installation is idempotent and leaves existing handlers', () => {
+  const triggers = ['syncHumorToGitHub', 'pullRawFeedFromGitHub'];
+  const instance = loadApi({ ScriptApp: {
+    getProjectTriggers: () => triggers.map((handler) => ({ getHandlerFunction: () => handler })),
+    newTrigger: (handler) => ({ timeBased: () => ({
+      everyMinutes: (minutes) => ({ create: () => { assert.equal(minutes, 5); triggers.push(handler); } })
+    }) })
+  } });
+  instance.installHumorCrawlTrigger();
+  instance.installHumorCrawlTrigger();
+  assert.deepEqual(triggers, ['syncHumorToGitHub', 'pullRawFeedFromGitHub', 'dispatchHumorCrawl']);
 });

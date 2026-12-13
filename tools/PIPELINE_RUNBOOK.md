@@ -42,3 +42,44 @@ Offline tests qualify transformations and mock Google interactions; only a real 
 - Adds the public Ruliweb humor board as a fourth collector. Use only the clean public board and post URLs, check robots.txt on every run, stop if it disallows access or returns an error, and stop details on 401/403/429. Only the short site-provided preview and original link enter the input, never images or comments.
 - Dry-run: `python scripts/crawl_humor.py --dry-run --sources dcbest ruliweb`. This runs the normal quality and archive checks without writing files or publishing; the scheduled command still uses all configured collectors.
 - Deploy the matching `tools/Code.gs` before enabling the producer on main. Older schema-v2 feeds without a Ruliweb count remain valid if they have no Ruliweb posts. Minimum 11 usable posts across two sources and publication source caps stay unchanged.
+
+## Raspberry-Pi-free scheduler handoff
+
+Keep GitHub Actions as the crawler. Apps Script creates the `workflow_dispatch`
+event directly and separately keeps its existing Drive pull and publication
+triggers. Gemini Task still does the editorial work. Manual dispatch remains
+available. This removes dependence on GitHub's scheduled event delivery for
+migrated slots, not GitHub runner availability.
+
+1. Deploy the reviewed Code.gs. Add a dedicated, repository-scoped GitHub
+   credential with **Actions: write** as the Apps Script property
+   `GITHUB_ACTIONS_TOKEN`. Do not post it in chat or place it in Git.
+   Leave `HUMOR_CRAWL_SLOTS` unset until the cutover.
+2. Run `installHumorCrawlTrigger` once as the current trigger owner. It leaves
+   the existing pull and publication triggers alone. Configure one trigger owner.
+3. Canary one slot by setting `HUMOR_CRAWL_SLOTS` to `18`. Do not run both
+   schedules for that same slot: remove only 16:45 KST (07:45 UTC) from the
+   GitHub schedule during the cutover; keep the other two slots. Dispatch
+   windows are 07:15–07:35, 12:15–12:35 and 17:15–17:35 KST, with the
+   closing boundary excluded. Confirm `HUMOR_CRAWL_LAST_18` says accepted,
+   the GitHub run has event `workflow_dispatch` and succeeded, and the fresh
+   PASS feed reached the persistent Drive file before Gemini started.
+4. Change the existing Gemini Tasks using the preflight below. Confirm the
+   real public edition and archive, not only the Gemini status. Once verified,
+   migrate other slots the same way. To roll back a slot, remove it from
+   `HUMOR_CRAWL_SLOTS` before restoring the original GitHub cron for it.
+   If dispatch times out, check Actions before using manual dispatch. An
+   accepted POST is not evidence the crawler completed.
+
+### Additional Gemini preflight for migrated slots (paste into existing task)
+
+오늘 한국시간 기준으로 이 태스크의 판(08시 조간 / 13시 점심호 / 18시 석간)을
+확정한 뒤, 기존 Drive 폴더의 `raw_latest.json` 본문을 직접 열어 확인한다.
+`schema_version=2`, `quality.status=PASS`, 실제 사용 가능한 고유 게시물
+11건 이상, 허용 출처 2곳 이상을 모두 요구한다. `updated_kst`는 오늘 같은
+판의 수집 시작 시각(조간 07:15 / 점심 12:15 / 석간 17:15 KST) 이후이며,
+현재보다 미래가 아니고 2시간을 넘기지 않아야 한다. 이 판의 수집 시각 이후인
+피드를 확인하기 전에는 선별·요약·HTML 생성을 시작하지 않는다.
+원본을 열 수 없거나 조건을 하나라도 충족하지 못하면 이유만 보고하고
+outbox에는 아무 파일도 만들지 않는다. 조건을 충족하면 기존 편집·출처·중복
+검사와 HTML 규칙은 그대로 따른다.
