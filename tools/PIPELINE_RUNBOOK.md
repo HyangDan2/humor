@@ -2,7 +2,7 @@
 
 ## Data flow (KST)
 
-- GitHub Actions: 06:45 / 11:45 / 16:45 (scheduled starts may be delayed).
+- Apps Script `triggerHumorCrawl` starts the crawl around 07:00 / 12:00 / 17:00 (±15 min) via workflow_dispatch, so a feed under two hours old exists for the 08/13/18 editions. The GitHub schedule (06:45 / 11:45 / 16:45) stays as a backup; it is often hours late. The token needs Actions: Read and write in addition to Contents.
 - Crawl DCBest, Arcalive and Dogdrip. Target up to 65 candidates, not a guaranteed yield.
 - Publish raw/latest.json and raw/latest.html only when >=11 distinct posts with usable text (>=20 characters) and >=2 sources. Previously linked source URLs in the latest 30 editions are excluded; exact normalized titles are deduplicated within the batch. Failed runs preserve the last good committed feed.
 - Google Apps Script: pull and publication triggers every 10 minutes. Both use a script lock. raw_latest.json stays in Drive, is updated in place and never republished from the outbox.
