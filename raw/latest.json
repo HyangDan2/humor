@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "updated_kst": "2026-12-19 07:36:38 KST",
-  "total_count": 36,
+  "updated_kst": "2026-12-19 09:38:17 KST",
+  "total_count": 48,
   "counts": {
     "dcbest": 35,
     "arcalive": 0,
     "dogdrip": 1,
-    "ruliweb": 0
+    "ruliweb": 12
   },
   "collected_counts": {
     "dcbest": 35,
     "arcalive": 0,
     "dogdrip": 1,
-    "ruliweb": 0
+    "ruliweb": 12
   },
   "quality": {
     "status": "PASS",
@@ -21,6 +21,167 @@
     "published_exclusion_count": 123
   },
   "posts": [
+    {
+      "source": "디시인사이드 실베",
+      "title": "[야갤]오늘자 리즈양 인스타 신작 미모 ㄹㅇ... jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491230&_dcbest=1&page=1",
+      "body": "이뽀잉!! 출처: 국내야구 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[F갤]그와중에 우리형 근황 시발 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491228&_dcbest=1&page=1",
+      "body": "키작남 조롱한거 걸림 ㄷㄷ 출처: FC 온라인 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글 정변한 새끼 호랑이",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491226&_dcbest=1&page=1",
+      "body": "(본인 직접 찍어온 거) 이제는 빅단또 됐음 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[미갤]프랭크 “18일 외세 개입 보고 시한… 트럼프 결단으로 선거 정의 바로 세워야”",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491224&_dcbest=1&page=1",
+      "body": "기사링크 : 프랭크 “18일 외세 개입 보고 시한… 트럼프 결단으로 선거 정의 바로 세워야” - 아이엠뉴스 출처: 미국 정치 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[백갤]억까들도 절대 부정못한 백종원 업적",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491222&_dcbest=1&page=1",
+      "body": "본인이름에서 따온 법안이 발의됨 출처: 백종원의 골목식당 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[무갤]갤러들이 새 터전을 찾아 떠나려고 노력하는 건 좋지만",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491220&_dcbest=1&page=1",
+      "body": "어딜 가든 앞날 응원하지만 환상을 가지진 말았으면 좋겠음 거한이 남자들 못살게 구는 건 수준급이지만 애초에 문명 자체는 남자를 갈아가며 유지되는 것 싱가포르는 태형을 하는 경우가 있지만 여자에겐 하지 않음 일부 남자들이 환상을 갖는 러시아도 여자에게 25년 이상의 형벌을 선고하지 않음 어떤 죄를 범하더라도 정도의 차이는 있지만 온갖 위험한 일을 하며 갈려 나가는 사람의 절대다수는 남자임 그걸 단적으로 보여주는 게 평균수명인데 단 한 곳도 남자가 여자보다 오래 사는 곳은 없음 출처: 무출산 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[상갤]루소형제 : 시워 아직 안찍음 ㅎㅎ",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491218&_dcbest=1&page=1",
+      "body": "출처: 상업영화 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[미갤]트럼프 : 한국이 미국에 막대한 적자 안기고있다",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491214&_dcbest=1&page=1",
+      "body": "출처: 미국 주식 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[부갤]지방 혁신도시 근황",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491212&_dcbest=1&page=1",
+      "body": "수도권이 답이다 앵무새처럼 돈받고 받아쓰는 여의도 언론사들이 혁신도시 깔때 절대로 못들고 오는 동네가 있음 부산임 서울이랑 제일멀고 후쿠오카가 직선거리로 더 가까움 왕복대질버스건 교통비 지원이건 비행기값 지원이건 뭔 개지랄해도 출퇴근 한달해보면 다 포기하고 가족들 데리고 감 존나 멀거든 ㅋㅋㅋ 혁신도시의 가장 큰 성공은 저 서울에 계속붙어있을라는 꼼수를 물리적으로 차단하는거임 - dc official App 출처: 부동산 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글 노래 한번으로 150만원 벌던 청년",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491210&_dcbest=1&page=1",
+      "body": "150만원이 233억이 됨 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글..조센축구 올타임 꿀잼 고트",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491208&_dcbest=1&page=1",
+      "body": "외쳐 대 승 우 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[해갤]짜이 지난 3시즌 시즌별 출전시간 정리.jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491206&_dcbest=1&page=1",
+      "body": "23-24시즌 : 주전 챔스 9위 658분 리그 7위 1970분 최종 성적 : 리그 3위 24-25시즌 : 닥주전 챔스 3위 1074분 리그 4위 2289분 최종 성적 : 리그 우승 25-26시즌 : 주전 챔스 14위 336분 리그 11위 1605분 최종 성적 : 리그 우승 걍 전시즌까지도 주전급 맞음 - dc official App 출처: 해외축구 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글 남자친구가 갑자기 사라졌어요",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491204&_dcbest=1&page=1",
+      "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[특갤]공식 제미나이 헬륨 벤치 (AA index 기준 5.5오푸스 / 카본과 동급)",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491202&_dcbest=1&page=1",
+      "body": "https://x.com/GoogleDeepMind/status/2133963958016999919?a=Eeyrt2jFJLDgCyPIhNQ&s=20 참고로 AA index 5.1 기준 카본 & 5.5 오푸스랑 동점임 출처: 특이점이 온다 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[특갤]NVIDA) 6천만개의 식물 실시간 레이트레이싱 기술",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491200&_dcbest=1&page=1",
+      "body": "https://x.com/GeForce_JacobF/status/2133685030644007385?a=9SxaLyJ606fl8EbxjE4&s=20 출처: 특이점이 온다 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[교갤]2027) 大교정이 기대 되는 이유 [LAST V.]",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491198&_dcbest=1&page=1",
+      "body": "법무부 예산 증가 교정도 수혜 냠냠 역사상 교정 200명대 채용은 대량 채용 후 발생한 적체 해소 구간. 그 뒤에는 다시 반등 올해는 19년도와 같은 상황 교정 준비하는 사람이라면 다 아는 정기직제 안 초대박이라고 할만큼 이례적인 수준 저 직제가 상당히 강력하기에 교도소장 출신의 학원강사도 공지사항에 채용증가 확신 발언 ★ 그리고 이후 직제안 그대로 실시 된, 288명 증원 및 직급상향 (하반기 '8급' 승진만 407 명) 20년만의 최대 규모 증원! (사실상 대량채용 확정 수순..) 재매이햄 교정에 대한 아낌없는 지원 약속 12월 1일자 대재명 가석방 없는 무기형 추진 + 법장한테 수감시설 초스피드 마련 지시!! (실제로 \"초스피드\" 라고 말함 ㅋㅋ) 교정청 신설에 대한 국민 공감대 형성 중 (슬슬 냄새가 난다...) 2027 大 교정 기대된다!!!! 출처: 교정직 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[U갤]주관적인 올해 ufc ko top5",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491196&_dcbest=1&page=1",
+      "body": "5위 완벽한 수미상관 완벽한 은퇴전 4위 -2500을 깨버리는 ufc 역대급 업셋 3위 파블로비치 목 경직 보고 소름이 돋음 2위 싱글렉에서 엘보우로 전환하는 속도 개미쳤다 1위 하빕사단 다게숭이 떡실신 임팩트는.. 출처: UFC 종합격투기 (MMA) 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[바갤]오 이거올라왔나 ㅁ양 친구들 소개판이래",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491192&_dcbest=1&page=1",
+      "body": "https://theqoo.net/baofamily/4439118727 더쿠 - ㅁㅇ 손글씨 이름판이래 더쿠 - ㅁㅇ 손글씨 이름판이래 theqoo.net 애정이 없으면 사실 저렇게 적지 못하는데 소개글마다 애정이 담겨있어서 보기좋네 (*어디는 인기있는 판다인지 몰랐다 하는것만봐서 ) 더 지켜봐야겠지만 나중에 루이후이도 검역 잘마치고 나오면 예쁘게 잘 적어주딥디오 ❤️ + 푸도 이사오면 같이 적어주딥디오+ 출처: 바오패밀리 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[라갤]젠첩들 슼 팬덤은 다 줌마라고 놀리더니",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491190&_dcbest=1&page=1",
+      "body": "출처: 라이엇 E스포츠 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[바갤]몐ㅇ은 생일도 잘 챙겨주네",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491188&_dcbest=1&page=1",
+      "body": "이번에는 웨2보에서 긁어옴 생일날짜도 언급해주고... 어떤 판다인지도 얼굴도 알려주고... 단체생파 개별 생일상 사진도 올려주네... 어디랑 비교되네...거지 상거지랑... 그리고 번외 기지에 휴머노이드 로봇을 가이드로 쓰고 있네;;; 상거지는 정전도 자주 되서....이런거 줘도 못쓸텐데 기사 사진이니까 괜찮겠지?? - dc official App 출처: 바오패밀리 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[특갤]티보 욕받이로 쓰는거 일부러같긴함",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491186&_dcbest=1&page=1",
+      "body": "원래 샘 알트만이 맨날 까였고 영화제작도 될만큼 사악하고 비열한이미지였는데 요즘은 쌤은 아예 큰일 없으면 잠수타버리고 어그로는 티보가 다 끌음 상식적으로 티보가 내리는 결정 혼자만 내리는것도아니고 샘알트만 포함한 경영진이나 직원들 회의에서 다 결정되는걸텐데 사람들은 티보만 얘기하기시작함 회사 자체나 회사 대빵한테 욕 안가게 티보엉덩이뒤에 숨은느낌 아예 법무팀이든 비서든 마케팅팀이든 제대로 조언한거같음 출처: 특이점이 온다 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[블갤]261218 N.C.T.도.영. 인별 with 지수(+지수 좋아요&댓글)",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491184&_dcbest=1&page=1",
+      "body": "https://www.instagram.com/p/DhFsFgCEoZ8/ 지수 좋아요 & 댓글 출처: 블랙핑크 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[에갤]이번주 놀토 선공개에 에투라",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491182&_dcbest=1&page=1",
+      "body": "https://youtu.be/MgiCaNoBfGg ㅇㅇㅌㅈ 출처: 에이투오라이트(A2O LITE) 갤러리 [원본 보기]",
+      "top_comments": []
+    },
     {
       "source": "디시인사이드 실베",
       "title": "[계갤]전여친 대한항공 승무원이였다고 꺼드럭댄다는 계약결혼 새 출연자.jpg",
@@ -106,171 +267,94 @@
       "top_comments": []
     },
     {
-      "source": "디시인사이드 실베",
-      "title": "[빌갤]어머? 무대 절대 안따라한것같고 참신하시다…",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491152&_dcbest=1&page=1",
-      "body": "퀸물나 ㅠㅠㅠㅠ 출처: 빌보드 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[러갤]이지런 60분(디나퓨 개시)",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491150&_dcbest=1&page=1",
-      "body": "레벨 V1 과 달리 느린 페이스에서 굉장히 안정적이고 편안하다 평소 이지런 페이스 7‘00“ 내외인데 신발 덕분인지 (어제 두탕해서 컨디션이 좋을리는 없음) 심박이 평소보다 안정적이여서 스근하게 올려서 마무리했다 딱 이지런 심박 상한에 걸렸음 내일은 언덕 인터벌할건데 어떨지 기대되는군 출근 준비하러 가보겠습니당~~ 10K - 43:52 (26.11 인천마라톤) 출처: 러닝 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[기갤]어제받은 6u 게히른(부제-핫스왑 6u기판 이 ㅅㅂ새끼야)",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491148&_dcbest=1&page=1",
-      "body": "자 짤방은 우리의 주인공 게히른이고 어제 온 게히른 2대임. 어노말리만 산줄 알았는데 처음에 에이지드 장바구니 넣고 지우는거 까먹고 어노말리도 같이시킴 시발ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 어제 받은 이유는 6u핫스왑 기판 때문에 어제받았음. 어노말리 색깔 진짜 존나 이쁨. 에이지드는 그냥 그레이 아노+작은 점 박혀있음 이게 끝 ㅅㅇ방송에서 나온 그 에이지드를 원해서 시켰는데 이 지랄로 온거보니 존나 화남. ㅅㅂ.............에이지드 보고 화나서 에이지드만 조립했음. 6u 슷바 있는게 지금 가진것중에 쉑 루버밖에 없어서 쉑루버 껴줬는데 나름 괜찮음. 그리고 보이듯이 회색에 점박이가 끝임 시발ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 그래도 무게추가 좀 다른거 하나로 용서가 되기는 개뿔 씨이이잉발 되겠냐?!?!? 우리가 원했던 에이지드 갖고 오라고 ㅅㅂ!!!!!!!!!!!!!!!!!!!!!!!!!!! 키보드 자체는 좋은거 같은데 에이지드 하나로 싹 날려먹음 이제 슬슬 ㅈㅇ에서 드랍 할텐데 에이지드는 절대 비추함 ㅅㅂ.....나머지 색상들은 다 추천함!! 출처: 기계식키보드 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[엠갤]261218 매니지먼트 숲 베리즈 - 민주 in New York 🗽",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491146&_dcbest=1&page=1",
-      "body": "https://link.berriz.in/ko/web/main/kimminju/media/content/01a287a9-84ac-aa67-4659-6b7df5e39ab2 Like Berries, Berriz Let's be each other's fans in our own space, Berriz link.berriz.in 출처: 엠넷 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]와들와들 고작 8km 밖에 안 떨어진 곳..jpg",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491144&_dcbest=1&page=1",
-      "body": "경기도 파주 운정신도시 황해도 개풍군 이 두 장소는 불과 직선거리로 10km 이내임…. 차타고 10분 정도만 가면 됨 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[배갤]2주간 먹을 식량창고 채웠다",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491142&_dcbest=1&page=1",
-      "body": "부지런 이정도는 떨어야 밥 편하게묵는다 오늘 먹은 이게 한그릇에 4천언좀 안댈건데 편도가 보통 5200언이상인거로 치면 영양면에선 월등하다. 좀만 부지런 떨면 다 해묵는다 - dc official App 출처: 배달기사 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[군갤]대중국 견제를 위한 미 육군의 장거리 타격 전력 강화",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491140&_dcbest=1&page=1",
-      "body": "https://www.heritage.org/sites/default/files/2026-12/IB5423.pdf https://gall.dcinside.com/mgallery/board/view/?id=war&no=5176724&s_type=search_subject_memo&s_keyword=%ED%95%B4%EB%A6%AC%ED%8B%B0%EC%A7%80&page=1 해리티지 재단 대중국 견제 보고서 AI 요약 돌려봄 - 군사 마이너 갤러리 https://www.heritage.org/sites/default/files/2026-12/IB5423.pdf원출처 AI로 번역 말고 요약은 처음 돌려보는데 신기하긴 하네 미 해군 함정 건조 지연과 대중국 해양전략 gall.dcinside.com 해당 보고서와 글을 읽고 육군 파트를 정리해보면 좋겠다고 생각함 - 미국 해군의 건함 지연 및 함대의 노후화로 인해 중국의 현대화된 해군, 증강된 화력에 억지력을 갖추기에 부족한 상황이 되고 있음 - 단기간에 걸쳐 해군의 화력을 증강하는 데에는 한계가 존재하므로 공군의 장거리 폭격기, 육군의 장거리 타격 전력, 무인 시스템, 태평양의 군수 지원을 활용해야 한다는 게 보고서의 요지임 - 이중 한국, 일본, 필리핀, 호주 및 태평양 열도에서 육군의 장거리 정밀 타격 능력을 강화해야 한다는 측면은 핵심이라고 볼 수 있음 - 중국의 증강된 해군 화력 및 탄도 미사일 전력은 A2AD의 핵심 요소로서 중국 해안가로부터 약 1600km 내에 있는 미군 전력을 위험에 처하게 함 - 이에 따라 미군은 분산된 치명성, 다영역 작전, 분쟁 환경에서의 군수 작전 등을 탐구하게 됨 - 이 모든 개념의 핵심은 1) 전력의 분산, 2) 탐지 및 표적화의 지휘통제 구조임 - 즉 해당 능력을 통해 중국 측의 미사일 포화 공격을",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[해갤]??:난 여기서 공을 잡는 선택을 해버려",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491136&_dcbest=1&page=1",
-      "body": "그래서 그래서 그리고 터치를 한번 친 다음에 오오 그대로 날려버려 … 출처: 해외축구 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[프갤]세일좆박은건 근첩들이 pc 모던워페어 가격으로 공정위 민원넣어서",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491134&_dcbest=1&page=1",
-      "body": "플스보다 비싸다고 공정위에다 민원 쳐박아서 그 이후로 국내 배급사들 잇는 게임은 대부분 피시판 가격 콘솔이랑 비슷하게 다 올려놈 세일도 비슷하고 출처: 프롬 소프트웨어 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[해갤]해군일기RE - 무적해병",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491132&_dcbest=1&page=1",
-      "body": "대민지원편 다음편은 해병대 의무병편입니다 출처: 해군 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[군갤]캄보디아를 열심히 때려부순 베트남군의 노획무기들 2",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491130&_dcbest=1&page=1",
-      "body": "캄보디아군을 상대로 CAS 임무를 수행하기 위해 출격하는 베트남 인민공군 제372항공사단 제935전투연대 소속 F-5 전폭기 1975년 4월 사이공 함락 당시 남베트남 공군이 남기고 간 F-5A 프리덤 파이터 87대와 F-5E 타이거 II 27대를 노획 똑같이 캄보디아군을 폭격하러 가는 베트남 공군 소속 A-37 드래곤플라이 공격기 제372항공사단 등에 배속된 A-37 공격기들은 1977~1979년 국경 교전과 캄보디아 진격 과정에서 크메르 루주 진지 폭격 및 1979년 1월 시아누크빌 상륙작전 엄호 등 F-5와 함께 CAS 셔틀로 열심히 굴렀음 캄보디아군을 상대로 사격중인 베트남군 소속 UH-1 휴이의 M134 미니건 도어거너 캄보디아 연안에서 활동하는 베트남 해군 소속 구 남베트남 해군의 에드솔급 호위구축함 구 남베트남 해군이 쩐 카인 즈(HQ-04)를 수리 도중 북베트남군이 그대로 노획, 어뢰발사관을 떼어내고 소련제 37mm 쌍열포와 14.5mm 대공기관총으로 무장을 개조한 뒤 캄보디아 침공 작전에서 상륙함대를 엄호함 이후 1979년 1월 10일 캄보디아 레암(Ream) 앞바다 교전에서 고속정들과 합동 작전을 펼쳐 캄보디아 해군 함정 2척을 격침 베트남 해군 제171함대 소속으로 편제된 구 미제LST-509(HQ-501) 상륙함이 병력과 보급품을 싣고 캄보디아 코콩 섬 상륙 구역으로 접근하는 모습 특이하게도 갑판에 UH-1 휴이들을 올려 제한적인 헬기모함 역할도 수행함 노획한 구 미제 중형상륙함(LSM) 함수 램프를 열고 소련제 BTR-50 수륙양용장갑차들이 캄보디아 해안으로 상륙 돌격하는 모습 1979년 1월 상륙주정(LCM-8, LCU 등)에서 내린 베트남 해군육전대 병력이 캄보디아 남부 해안을 확보하는 모습 - dc official App 출처: 군사 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 유명 영화배우들과 자식들",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491126&_dcbest=1&page=1",
-      "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[오갤]남들 극혐하는 45mm 블랑팡 피프티패덤즈 (본인 손목17mm)",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491124&_dcbest=1&page=1",
-      "body": "본인 손목17mm 솔직히 45mm 피패가 에바긴 한데, 가격이 워낙 저렴하기도 하고, 이건 티타늄 모델이라 무게는 괜찮아서 어찌저찌 가끔씩 뭔가 파네라이 맛스럽게 착용 중. 언젠간 피패42mm 또는 38mm 가고 싶다!!!!!!! 특히 리베르소랑 크기 비교사진은 가히 폭력적이네 ㅎㄷㄷㄷㄷ 출처: 오토마타 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[한갤]둘째 무료분 이 장면 존나 웃기네 ㅋㅋㅋ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491122&_dcbest=1&page=1",
-      "body": "현민이 거들뿐- 이 장면이랑 철썩 처맞을까 ㅇㅈㄹ ㅋㅋㅋㅋ 진짜 현민이는 끝까지 살아남았음 좋겠네 출처: 한국만화 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]모두의 AI 사용이 우리 모두의 의무인 이유... jpg",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491120&_dcbest=1&page=1",
-      "body": "성능 별로라서 나는 쓰기 싫다 X 성능 별로니까 우리 모두 써야 한다 O 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[엠갤]261218 김민주 샤오홍슈 업데이트",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491118&_dcbest=1&page=1",
-      "body": "http://xhslink.com/o/9N2uamvRW6u New York 🗽🎄💝 - rednote 短暂的旅行！玩得很开心 🛫🫶 #金玟周 #纽约 #旅行 xhslink.com 출처: 엠넷 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[대갤]수도 요금 절약하려던 일본 남성이 경찰에 체포된 이유",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491114&_dcbest=1&page=1",
-      "body": "일본 요코하마시에서 수도요금 검침을 방해한 혐의로 63세 회사원 남성이 체포됨 이유는 수도 검침함 위에 차량을 놓아 검침원이 검침을 하지 못하도록 방해했기 때문인데 차를 치워달라고 할 때마다 차가 고장났다거나 차량검사가 만료되었다는 핑계를 대며 차를 움직일 수 없다는 주장만 했다고 함 이 남성이 마지막으로 검침을 받은 건 재작년 4월 그때부터 지금까지 약 2년 8개월 간 돈도 안 내고 수도를 사용해온 것이 이번에 밝혀졌다고 하니 정말 일본인의 절약정신은 얼마나 투철하다는 말인가? [시리즈] 일본인의 양심 시리즈 · 일본인의 양심, 무인점포편 (치바현 야치요시) · 일본인의 양심, 슈퍼마켓편 (사이타마현) · 일본인의 양심, 한국식료품점편 (효고현 고베시) · 양심적인 일본 사원이 큰 돈을 벌 수 있던 이유 · 일본의 양심적인 병원이 단기간에 16억을 벌어들인 비결 · 일본인의 양심, JR큐슈편 · 일본인의 양심, 무인 옷가게편 (오사카시) · 일본인의 양심, 화재경보기편 (오사카시) · 일본의 황당한 도둑... '이것'만 노출하고 불법침입 · 일본 근황) 하다하다 '교자'까지 훔쳐가는 일본 · 충격! 스시녀는 어떻게 20억을 등쳐먹었나... 일본사회 대혼란! · 일본근황) 일본의 따뜻한 크리스마스 (도쿠시마현) · 양심적인 일본 유명 장어집의 비밀 (feat. 고향납세) · 韓 관광객 상대 바가지 씌우던 日 도쿄 음식점 무더기 체포 · 일본 근황) 지진 성금까지 훔쳐가는 일본... 이해불가한 그의 양심 · 노인 등쳐먹은 일본 국가대표 선수... 한국 카지노에 탕진 · 일본근황) 동급생한테 93만엔 사기당한 日초등학생 · 日, 또 원산지 속인 고향납세 답례품 논란... 브라질산을 국산으로 속여 · 日돈키호테, 한국인 대상 범죄 속출... 조직적 사기 가능성도 · 양심적인 일본인이 신사를",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[오갤]기추인증 및 탈갤선언",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491112&_dcbest=1&page=1",
-      "body": "크리스마스 에디션의 영롱한 박스와 참, 그리고 늘 익숙한 작은 박스 큰 종이가방 속 내용물은 당연히 시계입니다 그 정체는.. 글박 41mm 청판 크 영롱한 돔글라스 자태가 ㄷㄷㄷㄷ 실착느낌은 이렇습니다. 손목둘에 18정도 나오는데 럭투럭 기준 적당해 보이네요 작은 박스 내용물은 모엣샹동 샴페인과 초콜릿, 특별히 챙겨주신 여행용 케이스입니다. 다른데서 받은 박스형 케이스는 무거워서 잘 안들고다니게 되는데 이번에 받은 케이스는 진짜 가벼워서 종종 챙겨갈거 같네요 ㅎㅎ 오메가-태그-론진 라인업으로 3구 채웠으니 이젠 탈갤하고 행복을 찾아 떠나도록 하겠습니다. 모두 행복하세요 ㅎㅎㅎ 출처: 오토마타 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[오갤]스포)현재까지 공개된 〈어벤져스: 둠스데이〉 삭제 장면들 모음",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491110&_dcbest=1&page=1",
-      "body": "토니의 아크리액터 무덤 앞에서 대화를 나누는 스콧 랭과 스티브 매그니토(붙잡힌 히로인) vs 센티넬 영 어벤저스의 뉴욕 전투 (여기서도 빌리와 토미는 X) 프랭클린을 구하는 조니 토르의 오딘포스 각성 빌드업 엑스맨션에서 데드풀과 싸우는 리드 리처드 샘스파 우주에서 울버린과 샘스파만 죽고 데드풀은 살아남았다는 버전의 각본 출처: 오리지널 티켓 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 해변에서 새끼듀공을 구해줬더니.gif",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491108&_dcbest=1&page=1",
-      "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[국갤]백지원 아웃 ㅋㅋㅋㅋ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491106&_dcbest=1&page=1",
-      "body": "어제 말 많더니만 빼버렸네 역시 정성호 당협위원장님과 김민수 최고 모르는 사람을 위해서 어제 포스터 ㅋㅋㅋㅋ 출처: 국민의힘 비대위 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[U갤]마카체프 RAF 계약",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491104&_dcbest=1&page=1",
-      "body": "출처: UFC 종합격투기 (MMA) 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 조주빈 감옥생활 근황",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491102&_dcbest=1&page=1",
-      "body": "자기 블로그에 올린 글에 따르면 잘 살고 있다고 함 앞으로 남은 형기 41년동안 이런 생활을 계속 해야한다고... 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
       "source": "개드립 인기글",
       "title": "개드립 이용 규칙과 공지",
       "url": "https://www.dogdrip.net/46427713",
       "body": "개드립 규칙과 공지를 확인하여 사이트 이용에 참고해주시길 바랍니다. 1. 개드립 / 유저 개드립 이용 규칙 https://www.dogdrip.net/904457 2. 정치 관련 글 그리고 지역감정 관련 글/댓글에 대한 공지입니다 https://www.dogdrip.net/41534106 3. 혐오/비판/증오/비하/경멸 관련 게시글과 댓글에 대한 공지입니다 https://www.dogdrip.net/132236846 4. 혐오 기준에 대해, 그리고 댓글로 인한 글 처리에 대해서도 알려드립니다. https://www.dogdrip.net/289519385 개드립 이용 규칙과 공지는 언제든 추가와 수정이 될 수 있음을 알려드립니다.",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "던파) 만랩 확장하면",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787767",
+      "body": "이제 슬슬 각성이나 뭐라도 나올때 안된건가",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "내가 갠적으로 교회를 안믿은 계기",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787765",
+      "body": "아주어릴때 초1때 집근처 교회를 깄었는데거기서 뭔가 나이 먹은형이 있었음교단 내에서 대장같은 입지의 어른이었는데그 형 밑에서 나도 교회 잘 다니고 크리스미스날 연극도 같이 하고그랬",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "원신/스포) 메인밀면 바뀐거",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787764",
+      "body": "바뀐다고 듣기만하고 아직 안잡아봤는데비교해둔게있네ㅋㅋㅋ",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "근데 하루히가 세계관의 신이라면",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787761",
+      "body": "그냥 하루히 세계관 스토리 전체가 그냥하루히 뇌내망상속의 세계이고 하루히는 병실에서 잠을 코 자고 있는자폐아 인거 아님 그럼 자기 상상속의 세계니까 유일신인것도 아귀가맞 나 사실 ",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "바키) 가끔은 맛있는 맥주를 마시고 싶었던 우 일석 관장님.manhwa",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787760",
+      "body": "유리조각 들어가기는 하겠지 ㅋㅋㅋㅋㅋㅋㅋ",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "AI)\"적토마의 죽음\"",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787759",
+      "body": "https x com mayilong0 status 2133927353567076623와 잘 만들었네 적토마의 일대기삼국지 애니 한편 다 봤다",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "버튜버)어제 마카대회 터진거 보고 든 생각인데",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787757",
+      "body": "아예 스튜디오에 모여서 로컬망으로 하면 안되나 잠깐 생각해봄근데 그러면 스케줄 맞추기가 더 어려워지기도 하고 해외멤버 참가가 불가능해져서 접음쉽지않네",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "모닝글로리의 과학적인 이유.ugay",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787756",
+      "body": "아직 한창성장이 필요한 아이들은일찍 자고 일찍 일어나서농후한 아이만들기 ㅅㅅ 최적화 몸매의 쭉빵 누님으로성장해야하기 때문밤에는 농밀한 진심아이만들기 ㅅㅅ타임그거시 출산률과 나라경제",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "둠스데이, 역대 최고의 미국 개봉 첫주 성적 기록 예상 (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787755",
+      "body": "이 기록 가지고 있던게 스파이더맨 브랜드 뉴 데이인데이거 제치고 기록 경신할 거라고 예상된다고 함",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "중국AI로 유포터블급 액션애니 제작. 조로vs사스케.",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787754",
+      "body": "중국AI로 유포터블급 액션애니 제작 조로vs사스케",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "둠스데이)난 웃겼는데 주변 반응 없던 장면 (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787753",
+      "body": "밥한테 넌 왜 여깄냐고 뭐라하는데어벤져즈 멤버들만 당황해서 실드쳐주는거 개웃겼는데나만 웃겼던걸까",
+      "top_comments": []
+    },
+    {
+      "source": "루리웹 유머 게시판",
+      "title": "실버팰리스) 의외로 AI로 만들 수 있는거.MP4 (1)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77787752",
+      "body": "실버팰리스 의외로 AI로 만들 수 있는거 MP4",
       "top_comments": []
     }
   ]
