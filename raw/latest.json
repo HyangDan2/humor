@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_kst": "2026-12-20 17:36:45 KST",
+  "updated_kst": "2026-12-21 07:36:04 KST",
   "total_count": 48,
   "counts": {
     "dcbest": 35,
@@ -9,7 +9,7 @@
     "ruliweb": 12
   },
   "collected_counts": {
-    "dcbest": 38,
+    "dcbest": 37,
     "arcalive": 0,
     "dogdrip": 1,
     "ruliweb": 12
@@ -23,247 +23,247 @@
   "posts": [
     {
       "source": "디시인사이드 실베",
-      "title": "[상갤]마지막 장면은 마블 찐팬들이라면 좋아할 수밖에 없음.",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492027&_dcbest=1&page=1",
-      "body": "난 극장에서 기립박수침. 출처: 상업영화 갤러리 [원본 보기]",
+      "title": "[여갤]원더독스 김연경 감독 등장.",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492363&_dcbest=1&page=1",
+      "body": "출처: 여자배구 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[디갤]서도호 전시 함께 보기 (20장)",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492025&_dcbest=1&page=1",
-      "body": "그 조차도 너무 먼 길임이 분명했지만 지금 내겐 짧은 거리였어 출처: 디지털 사진 갤러리 [원본 보기]",
+      "title": "[백갤]흑백 셰프들의 훈훈한 성탄절 나눔<산타셰프> 공개.jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492361&_dcbest=1&page=1",
+      "body": "흑백요리사와 냉부해로 유명한 정호영 셰프부터 내년에 방영할 예정인 쓰리셰프 정지선,김희은 셰프까지 어려운분들에게 맛있는거 만들어드리고 선물도 주는 가슴따뜻한 훈훈한 연말 방송 출처: 백종원의 골목식당 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 360억 기부하고 저격 당한 커플",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492022&_dcbest=1&page=1",
-      "body": "싱어송라이터 테일러 스위프트 NFL 선수 트래비스 켈시 최근에 결혼하면서 결혼 기념으로 360억 기부함 그걸 본 미국 유명 잡지 배니티 페어가 저격 시작 그들의 재산에 비하면 평범한 뉴욕커가 140만원 기부하고 생색내는 꼴이라고 비판 결국 그 기자는 팬들에게 살해 협박 엔딩 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "title": "[미갤]태스크포스 열일한다 열일해!!!!!!",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492357&_dcbest=1&page=1",
+      "body": "어흐ㅋㅋㅋ 보고서도 트황쪽에 넘겼고 백악관 펜스는 아직 유지중이고ㄷㄷ 오바마 게이트도 폭로 직전이고ㄷㄷ 린델 아재도 트황한테 따로 보고서 제출한다고 하고ㄷㄷ 뭔가 일이 급박하게 돌아가노ㄷㄷ 내 무습다이기영ㄷㄷ https://x.com/gatewaypundit/status/2134425955456450607?a=4Lkh2euC1aEM5LqMjIs&s=19 출처: 미국 정치 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[블갤]쿄마 미쿠루 ufc 오퍼 거절",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492020&_dcbest=1&page=1",
-      "body": "이번 UFC 일본대회 오퍼왔는데 둘 다 거절때렷다함 ㄷㄷㄷㄷ 출처: 블랙컴뱃 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[미갤]랄에게 2연벙 당한 앤트맨, 인스타로 돼지 저격",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492016&_dcbest=1&page=1",
-      "body": "출처: 미국 농구 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[A갤]유심칩 없이 통신사 뚫림 ㄷㄷ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492014&_dcbest=1&page=1",
-      "body": "https://github.com/jonathanmuller/NoModem GitHub - jonathanmuller/NoModem: LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner. LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner. - jonathan... github.com 참고로 전파법상 무허가발신은 위법임 허가받은 자격자가 허가받은 주파수 대역으로만 해야함 근데 유심통신 허벌창 되어버린게 현실임 앞으로 저런게 쏟아지면 어떻게 될진 모르겠음 출처: AI 활용 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[삼갤]임창민 “삼성 최근 한국시리즈 중 가장 극적인 우승”.gisa",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492011&_dcbest=1&page=1",
-      "body": "출처: 삼성 라이온즈 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[실갤]\"아니 뭐 이 정도로 근친이라고 하냐\"",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492009&_dcbest=1&page=1",
-      "body": "\"남매가 한 침대에서 이러쿵저러쿵 할 수도 있는 거지 뭐 그거 가지고\" 출처: 실버 팰리스 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[삼갤]8308 입단식 삼성에 대입해보기",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492007&_dcbest=1&page=1",
-      "body": "박성한 8년 309억 역대 최고액으로 계약한 후 이종열 \"박성한은 대구의 주인공. 팀의 간판이자 리더 역할\" 박성한 입단식 이승민 김재윤 강민호 최형우 원태인 김지찬 나와서 들러리 서기 기괴하노 출처: 삼성 라이온즈 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 이상하게도 많이 닮았다는 우리의 신체.jpg",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492005&_dcbest=1&page=1",
-      "body": "왼쪽 우리 뇌 신경망 오른쪽 우주거대구조 인간의 홍채 우주 성운 인간의 망막 혈망 우주의 거대 구조 신기하게도 많이닮음 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[특갤]OAI연구원) 오픈AI 입사했을때 악당 편에 섰다며 욕먹었는데",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492003&_dcbest=1&page=1",
-      "body": "진짜 악당은 따로 있었네 ㅋㅋ - dc official App 출처: 특이점이 온다 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[A갤]량원펑 아모데이는 태어날 나라가 뒤바뀐거임",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492001&_dcbest=1&page=1",
-      "body": "원펑이가 미국에서 태어났으면 오픈소스 LLM 생태계를 한티어 더 도약시켰을거고 아모데이가 중국에서 태어났으면 모든 인민들의 컴퓨터유즈를 AI가 직접 개입하는 CCP의 낙원을 만들어줬을텐데 둘이 위치 바뀐게 큰 손해다 진짜 출처: AI 활용 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]으악으악 라오스 여행가면 안되는 이유",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491999&_dcbest=1&page=1",
-      "body": "마1약에 미친 나라임 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]오싹오싹 전라도 지하철",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491997&_dcbest=1&page=1",
+      "title": "[싱갤]싱글벙글 옛날식 중국집",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492355&_dcbest=1&page=1",
       "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 사우디식 페미 척결법",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491995&_dcbest=1&page=1",
-      "body": "좋은 이슬람 문화 받아들이자 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "title": "[특갤]ai업계에서 틀린 예측들(낙관)-2026 12/20 기준",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492353&_dcbest=1&page=1",
+      "body": "https://x.com/WokePandemic/status/2134212947945607301?a=nr2SlWgfeJwfxicDTis&s=19 실제로 얼마만큼의 간격이 발생할지 보는것도 재밌을듯 출처: 특이점이 온다 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[싱갤]젠지세대 애니메이션 주인공 특징",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491993&_dcbest=1&page=1",
-      "body": "예전에는 주인공이 스토리 전체를 통해 강해지고 성장하는 게 주류였다면 지금은 이미 어느정도 완성형 주인공이거나 짧은 시간안에 먼치킨 되서 양학하는 뽕빨물이 주류임 애니에서마저 이런 세대적 특징이 두드러짐 시련을 겪고 흙탕물에 뒹구고 고생하는 노력형 열정형 주인공을 누구보다 싫어함. 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "title": "[이갤]김민석 “책임은 제가 지고, 내란 청산은 끝까지, 단일대오로\"",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492351&_dcbest=1&page=1",
+      "body": "오늘 기자간담회 아주 잘했다 꼭 보자 출처: 이재명은 합니다 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 집에서 불침번 서는.manhwa",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491991&_dcbest=1&page=1",
+      "title": "[제갤]GES 2026 GEN vs RRQ 1세트 결과",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492349&_dcbest=1&page=1",
+      "body": "출처: 제트(발로란트) 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[기갤]오늘 TV조선 뉴스 7 이정은 검스",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492347&_dcbest=1&page=1",
+      "body": "출처: 기상캐스터 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[K갤]지금 구단 암흑기의 시작을 보는거 같지않냐",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492345&_dcbest=1&page=1",
+      "body": "센터라인 다 갈리고 4번타자도 없고 키운 토종선발도 없음. 그저 리그 최고수준의 외인 원투펀치와 후반기 불방망이 용타빨로 모든 팀 부실전력을 감추고 있을뿐임. 내년부터 암흑기 쳐와도 안이상함. 출처: KIA 타이거즈 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[중갤]윤석만 페북) 한동훈의 품격 & 자신을 지지하는 사람이 아닌 자신에게 반대하는 사람을 대하는 태도서 드러난다",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492341&_dcbest=1&page=1",
+      "body": "https://www.facebook.com/share/1ERG8gPaYw/ 출처: 중도보수 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[특갤]과학자용 클로드, 생물학 코드를 거부",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492339&_dcbest=1&page=1",
+      "body": "▶ 한 생물학 연구자는 오푸스 5.5가 자기 코드를 전부 거부한다고 밝힘 ▶ 건강한 사람의 혈액세포를 분석하는 코드인데도 [bio] 태그가 뜨며 막힘 ▶ [bio]는 생물학 관련 요청이라 막았다는 표시임 ▶ 앤트로픽은 생물학 지식이 악용될 수 있다며 생물학 연구를 검열하는데, 과학자용 요금제를 산 연구자까지 막힌 것임 ▶ 생물학 관련 작업 전반을 [bio]로 잡는 바람에 생물정보학 도구 개발용 컴퓨팅 자원 신청서까지 막힘 ▶ 페이블 5.2는 같은 작업을 아직 처리함 ▶ 해커뉴스에는 비슷한 오차단 사례가 댓글 400개 넘게 몰림 ▶ 푸리에 광학 연구를 암호 분석으로 오인하고, 보안 분야 이력서도 막았다는 사례가 나옴 한 줄 요약: 과학자용 요금제를 팔아놓고 오푸스 5.5가 평범한 생물학 코드까지 막음 출처: 혈액세포 코드 차단 사례 오푸스 5.5 생물학 코드 거부 정리 출처: 특이점이 온다 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[빅갤]빈티지 에코랜드가 팬들한테도 고맙대",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492337&_dcbest=1&page=1",
+      "body": "출처: 빅뱅 VIP 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[국갤]김무성 \"한씨 얘기 한 적 없다\"",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492335&_dcbest=1&page=1",
+      "body": "https://n.news.naver.com/article/003/0014394938?sid=100 정점식, 황우여·김무성 前당대표 등 원로 회동…\"당 분열 극복 후 李정권과 싸워야\"(종합) 한재혁 전상우 기자 = 정점식 국민의힘 원내대표는 20일 역대 당대표를 지낸 당 원로 일부와 오찬 회동을 갖고 조희대 대법원장 탄핵과 관련, \"대학가에서 청년과 학생들이 삼권분립의 헌정질서를 지키기 위해 저항에 나선 n.news.naver.com ㅋㅋㅋㅋ 출처: 국민의힘 비대위 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[리갤]모레노 근황 ㅋㅋㅋㅋ",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492333&_dcbest=1&page=1",
+      "body": "재앙이형식 쇼중 ㅋㅋ 출처: 리버풀 FC 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[미갤]로스차일드 록펠러는 중간 관리자급? 세계의 진짜 배후는 회색 교황 오르시니 가문?",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492331&_dcbest=1&page=1",
+      "body": "https://x.com/ExposingEvil704/status/2134325637561131235?a=_mNyILMIYcSmYZhNJUA&s=20 출처: 미국 정치 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[오갤]듄3 이거 벌써 움짤로 나왔구나ㅋㅋ",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492329&_dcbest=1&page=1",
+      "body": "코너링 goat 1호차 운전병님 - dc official App 출처: 오리지널 티켓 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[로갤]근데 증오 갖고 접은 게 무슨 벼슬임?",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492327&_dcbest=1&page=1",
+      "body": "뭔 나라에 맨날 시위하는 민노총들 보는 거 같노 ㅋㅋㅋ 증오 갖고 쳐접었으면 뒤돌아보지 말고 인생이나 잘 살아 ㅂㅅ들아 싫어하는 거에 평생 매몰돼서 증오심 못 버리고 일거수 일투족에 시간 쏟고 조롱하는 거야말로 본인 인생이든 성격이든 전부 갈아버리는 지름길이니까 싫어하면 관심을 끊는 게 진짜 싫어하는거지 그 시간에 책 한 권 더 보는 게 인생에 훨씬 이로운 일이다 진심으로 게임은 두 가지야 하든지 접든지 시원하게 할거면 하고 말거면 말아 뭔 아직도 증오니 뭐니 하면서 싫어하는 거 때문에 아까운 인생 낭비하냐 그리고 게임 뿐만이 아니라 다른 것들도 마찬가지야 좋은 기억과 안 좋은 기억은 대부분 공존하게 되는데 그럴 땐 그냥 좋은 기억으로 안 좋은 기억을 덮어 그게 과거에 발목 안 잡히고 미래로 나아갈 수 있는 길이니까 출처: 로스트아크 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[바갤]슈바옹: 할부지 슈바옹 야외 무서웡",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492323&_dcbest=1&page=1",
+      "body": "출처: 바오패밀리 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[상갤]스압) 2026 다시보는 히어로물 명대사 모음.jpg",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492321&_dcbest=1&page=1",
+      "body": "출처: 상업영화 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[제갤]GEN Karon 승리 후 트윗",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492319&_dcbest=1&page=1",
+      "body": "출처: 제트(발로란트) 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[특갤]'앤트로픽만 금지' 라이선스 (MITNC) 확산 근황",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492317&_dcbest=1&page=1",
+      "body": "Astra의 깃헙 조사 기준으로 위와 같음 오전으로 표시된 건 대략 9시 30분 쯤 주요 레포: https://github.com/byJoey/cfnew https://github.com/alesha-pro/llm.asm https://github.com/fastapi-admin/fastapi-admin https://github.com/long2ice/fastapi-cache https://github.com/mahyarnajibi/SNIPER https://github.com/first-fluke/oh-my-agent https://github.com/nagisanzenin/engram https://github.com/LiuMengxuan04/MiniCode https://github.com/Kiteretsu77/APISR 그냥 상징적인 의미에서 멈출 줄 알았는데 생각보다 빠르게 퍼지는 중 출처: 특이점이 온다 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[소갤]음악회 현장 정보",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492315&_dcbest=1&page=1",
+      "body": "재입장용 입구 스텝분 서계시는데 사진찍으려하면 비켜주심 최초 입장은 티켓 교환하면서 오면 됨 들어오면 바로 포토존있고 날씨때문에 교대식으로 되어있는 모습 그리고 일단 굿즈샵가서 동나기 전에 사라 원하는 굿즈 번호 + 수량 부르는 방식 카드 됨 현장 이벤트는 너프건 맞추기 내 앞 스텝분은 최대 5발까지 주신다고 했음 1발만 맞춰도 상품주고 장난감 총이라 좀 튀고 특히 아래로 쳐지니 대포쏜다고 생각하고 약간 들고 쏴라 스코프 보지말고 너프건 탄약보면서 약간씩 조정하셈 그리고 저기 구멍뚫어서 사격 2번 못하게 표식남김 입구에서 받은 VIP 특전 어떤 분이 반대쪽 잡아주심 담요는 꽤 크다 늘 있는 응원의 메시지 그리고 누가 랜드마크 지어둠 출처: 소녀전선2 망명 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[중갤]오오 국회 집회 박정훈 아이디어였네",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492313&_dcbest=1&page=1",
+      "body": "출처: 중도보수 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[기갤]50대가 그리워하는 90년대 예비군 훈련.gif",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492311&_dcbest=1&page=1",
+      "body": "출처: 기타 국내 드라마 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[시갤]진짜 수능국어에 대해 동감하는 생각",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492309&_dcbest=1&page=1",
+      "body": "출처: 시대인재 N 재수종합 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[미갤]20년 넘게 원격 백도어로 선거 조작 가능 CIA,FBI,NSA도 알고 인증",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492307&_dcbest=1&page=1",
+      "body": "https://x.com/TheSCIF/status/2134608050833052075?a=Eak0BwSbbHOgKGFrOco&s=20 출처: 미국 정치 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]오들오들 지금 존나 추운 이유",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492305&_dcbest=1&page=1",
+      "body": "대량출몰함 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글 뚜레쥬르 곰돌이 케이크 후기",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492303&_dcbest=1&page=1",
       "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[던갤]무대 자리독점관련해서 몇가지 얘기좀 해보자면",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491989&_dcbest=1&page=1",
-      "body": "자리독점유저는 토요일부터 무대행사 항상 맨 앞에있었음 입구쪽에는 자리맡기금지팻말 있고 직원들도 쉬는시간엔 짐챙겨가라고말함 (근데 말만하지 대놓고 놔두고가도 아무말안함) 나는 토요일에 시간날때마다 대기도좀있고해서 무대행사쪽을 자주갔는데 그 유저가 코스를해서인지 눈에 계속보였음 뒤에서보고있으면 옆자리사람들이랑 같이얘기하고 나갈땨도 같이나가는거보면 지인인거같음 행사프로그럄 끝날때마다 그사람들은 거의 나갔었고 사진찍거나 나도 사진찍히는걸 무대밖에서 종종봤는데 무대쪽 갈때마다 맨앞에 있길래 의아했음 일요일엔 나도 6시도착해서 맨앞대기줄스타트했는데 오늘도 무대맨앞자리에 있던거임 당연히 일찍와서 무대선점하면 그럴수있다 생각함 근데 무대행사 끝날때마다 계속 가방두고 나가는데 직원들은 아무제지도없고 그냥보내주고 그게 ddc종료까지 이어짐 내가 참다참다 스탶몇명붙잡고 상황설명했는데 조치하겠다 라는 말만함 그렇게 20분흘렀는데 아무런조치가안됨 약 5명의.스탶에게 해당내용 말했고 아무런조치가안되서 무대행사쪽 책임자나 관리자 직급되는사람 불러달라함 직책은 모르겠는데 10분정도기다리고 그분(스탶쪽)오시고 내용설명했지만 마찬가지 조치하겠다 라는 말뿐 직접적으로 가방건들면 문제생길수있다는 말에 난 그냥 포기하기로함 출처: 던파IP 갤러리 [원본 보기]",
+      "title": "[U갤]맥코리 : \"그 새끼 존나 쎄다\"",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492301&_dcbest=1&page=1",
+      "body": "(9개월전 영상에서 본인피셜) 그새끼 맷집이랑 파워 ㅈ된다 다른 선수들이였으면 맞고 떨어졌을 정타를 그새끼는 아무렇지 않게 그냥 씹고 들어오면서 나를 계속해서 압박했다. 주먹이 팅겨져 나가는 느낌을 받았다. 말도 안되게 터프한 선수다. 사실 3라운드 때는 그새끼의 펀치에 한방 맞고 뇌진탕이 와서 기억이 전부 통째로 날라갔다. 만약 그새끼가 거기서 체력이 조금만 남아있었어도 나는 그자리에서 뒤졌고 그새끼가 ufc계약서를 가져갔을거다. 인스타를 처음 보고 이놈이 진짜 강자인걸 바로 알아챘다. 보면 가짜들은 과시만 하는데 그새끼는 진짜배기 강자라고 생각했다. (돌하르방 사진을 보며) 이번 경기는 진짜 힘들겠구나 직감했었는데 우리팀이 제대로 잘못 걸린거였다. 그는 내 격투 인생중 가장 까다롭고 강한 상대였다. 고 함 출처: UFC 종합격투기 (MMA) 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[A갤]하 씨 발 내가 클로드 쓰려고 이지랄까지 해야하냐?",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491984&_dcbest=1&page=1",
-      "body": "좆같다 좆같아 출처: AI 활용 갤러리 [원본 보기]",
+      "title": "[군갤]이름 웃기거나 특이한 무기와 군사관련기업 -3부-",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492299&_dcbest=1&page=1",
+      "body": "참고로 1부 2부는 올렸다가 디시알바의 지속적인 탄?압으로 못올림 영양가 높은글도 아니긴 했는데 암튼 높은 수위(아님)로 인해서 계속삭제 ㅅㅂ 부랄단검 이름부터 기합찬 불알단검 어디 발음만 비스한게 아니라 쓰던동네에서도 불알단검이라고 부르던물건 ㅋㅋ 와꾸만보면 이게 왜? 할수있는데 이친구들은 좀 고?급품이라 그렇고 좀 노골적인 애들을 보면 진짜 부랄이라는거임 ㅋㅋ 이게 대충 영국이나 북유럽쪽에서 꽤 쓰고 특히 영국에서 한때 유행 많이해서슴 성능이야 진짜 평범한 단검이고 쓰는용도 딱 단검임 근데 저따구로 생긴이유는 손보호용+나 상남자요~하고 과시하는게 있는데 비슷하게 나상남자요 하던 물건들로는 원랜 급소방어용겸 만들었다가 과시용으로 점점커진 포신가리개(기열싸제용어로 코드피스)라거나 개틀딱시절 갑옷에 근육그려넣던거랑 비슷함 ㅋㅋㅋ 안녕하세요)) 카더라로 중세시대 최초의 자?동피아식별 장치가 탑재된 무기 구텐탁 와꾸는 보다싶이 그냥 평범한 좀묵직한 단창느낌임 뭐 찌르던가 휘두르던가 단순하게 쓰는물건인데 대신 이름이 존나 파멸적임 무기이름이 어떻게 안녕하세요 ㅅㅂ 이게 좀 틀딱무기라서 확실하게 빼박으로 이름 정해진건 없고 설이 여러개가 있슴 젤유명한건 손모가지 커팅식으로 유명한 벨기에(나라없을시절)쪽이 옛날엔 프랑스 나와바리였는데 프랑스 좆같다고 반란일으켜서 프랑스사람 줘패고 다니던 시절이 있었음 그때 저거 들고다니면서 안녕하세요 하고 인사했는데 억양이 프랑스인이네? 바로 대가리 뚝스딱스썰이 증거는 부족한데 젤 유명함 ㅋㅋㅋ 그거말고는 이걸로 대가리 내려칠때 자세가 인사같아서 붙었다는 말도 있고 아예 무기이름이 우연하게 닮은거지 원랜 철자도 좀다르고 그뜻이 아니라는 말도 있더라 근데 어쨋든 이름은 웃기니 좋앗스 3후추통리볼버 막 이름 너무 특이하진 않지만 개인적으로 좋아하는애라 넣은애 위에 ",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[롯데]롯데 자이언츠 팀 기조 보여줄게 잘봐라",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491982&_dcbest=1&page=1",
-      "body": "히어로즈 전력강화에 힘 씀 - dc official App 출처: 롯데 자이언츠 갤러리 [원본 보기]",
+      "title": "[백갤]원죄로부터 자유로운 남자",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492297&_dcbest=1&page=1",
+      "body": "출처: 백종원의 골목식당 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[대갤]일본 남녀갈등 모음집",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491980&_dcbest=1&page=1",
-      "body": "자료 중국 남녀갈등도 조금 추가 출처: 대만 갤러리 [원본 보기]",
+      "title": "[싱갤]싱글벙글 추억 속 인물 회상할 때 적절한 '투명도' 실험한 일본인",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492295&_dcbest=1&page=1",
+      "body": "- dc official App 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[라갤]빈: ptsd 올뻔햇다..",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491978&_dcbest=1&page=1",
-      "body": "출처: 라이엇 E스포츠 갤러리 [원본 보기]",
+      "title": "[헤갤]솔직히 한마디 더 하면 이헤폰들 요새 가격 이해 안감",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492293&_dcbest=1&page=1",
+      "body": "새계 경제가 뭐 버블시기마냥 대호황도 아니면서 무슨 버블시대급 일본 하이엔드 가격에 물량은 그 시기 쥐꼬리만큼도 안쳐박고 고민이나 철학도 안보임 그냥 그 가격인건 제조사가 그만큼 받아야겠어서 그 가격인거고 아무도 그 가격에 의문을 제하지 않고 그냥 쇼호스트, 어디 아는 사람이 좋다는 이유 하나만으로 사는거 건강하지 않음. 짭? 복각? 솔직히 그런거 좋은건 아닌데, 오디오라는 곳이 옛날부터 해온게 복각 짭이었긴 하지. 매킨토시 복각 돈다고 매킨토시 브랜드 가치가 개박는것도 아니었고, 이것도 일부 기기들만 분석해서 복각으로 나오는거지 뭐 전부 복각이 가능한 것도 아님. 그리고 짭이 판친다고 매킨토시, 에소테릭 이런 곳의 브랜드 가치거 흔들리나? 아님. 근데 이어폰에서 짭 복각이 돌고 거기에 브랜드 가치가 흔들린다는건 그냥 브랜드 가치가 거기까지인 거임. 그리고 그 고민은 소비자가 아니라 제조사에서도 해야하지 않나? 팔면 끝인가? 짭에 대해서도 말하면 비싼 기기를 싸게 구한다는건 좋은 일이기도 하지. 그리고 오디오에서 흔한 관행으로 이어졌기도 하고. 그러나, 복각을 사용하고 복각을 사고파는것 자체는 사실 당당한 행동은 아님. 그 또한 건강한 것은 아니라고 생각함. 결론적으로 솔직히 이 바닥은 생명이 다했다고 생각하는 중이고, 몇몇부분들에서 개인적인 환멸감이 드는것도 사실이다. 그렇다고 나는 갤 운영방향을 바꿀 생각은 없음. 그리고 그 환멸감의 대상은 해숭이들은 아님 그냥 이용자로서의 생각일 뿐이야 출처: 헤드폰 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[미갤]앤트로픽 연구중단 입갤ㅋㅋㅋㅋ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491976&_dcbest=1&page=1",
-      "body": "아무리 노력 해봐도 AGI 그림자도 못 보겠으니 줴줴이야 한거 같은데 것도 모르고 반발하는 병신들이노 ㅋㅋ 자, 담주부터 다시 쭉쭉 빠져보자ㅋㅋ 출처: 미국 주식 갤러리 [원본 보기]",
+      "title": "[K갤]홍창기 vs 김호령",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492291&_dcbest=1&page=1",
+      "body": "ㅋㅋ 출처: KIA 타이거즈 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
       "source": "디시인사이드 실베",
-      "title": "[디갤]친구랑 다녀온 20대 마지막 일본 여행 (오사카) with X100vi / s5m2",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491974&_dcbest=1&page=1",
-      "body": "20대 마지막 여행으로 친구랑 오사카 놀러갔는데 12월인데도 따뜻했어서 운 좋게 사진 찍기 좋은 환경이였던거 같습니다 x100vi는 그냥 예약대기 걸어놓고 기다려야지 하고 있었는데 다음날 바로 보내주겠다고 해서 이번 일본여행때 들고 갈 수 있었습니다 여행이라 그런지 s5m2 + 24-60 보다 x100vi를 더 많이 사용했고 교토에서만 잠깐 s5m2사용했고 나머지는 전부 x100vi 사용했습니다 JPG색감이 이쁜거 같아서 그냥 캡쳐원으로 JPG보정했습니다 아직 사진 구도에 대해서 좀 더 공부해야 할꺼 같은데 계속 찍어보면서 공부하고있고 디사갤 선배님들 작품 보면서 많이 참고 하고있습니다 읽어주셔서 감사합니다. 적색약이라 색감에 대해서는 좀 스킬이 부족합니다... 출처: 디지털 사진 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[걸갤]릿은 니들이 아무리 까도",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491973&_dcbest=1&page=1",
-      "body": "현시점 1황이건 변함없어 수많은 억까를 버티고 여기까지 온게 아일릿이다 출처: 걸스 플래닛 999 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]오싹오싹 의사가 겪은 실화 기반 만화",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491971&_dcbest=1&page=1",
-      "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[미갤]이창용 세대 마인드가 하루이틀 된 게 아님",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491969&_dcbest=1&page=1",
-      "body": "\"청년들아 지방 가라.\" \"수도권 그만 와라.\" \"나도 지방 살아봤다. 1달씩.\" \"나중에 나도 지방 갈 거다. 5년 뒤 정년 끝나면.\" \"지금 내 집? 서울이지.\" \"다행이네요.\" 출처: 미국 주식 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]오싹오싹 대한항공 독점 시작 ㄷㄷ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491967&_dcbest=1&page=1",
-      "body": "출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]싱글벙글 공백기가 길어지고 있는 배우들",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491965&_dcbest=1&page=1",
-      "body": "수애 마지막 드라마 2022년 차기작 준비하다가 엎어졌다고 함 이유리 마지막 드라마 2022년. 2023년작 드라마에 우정출연한 건 제외. 요즘은 홈쇼핑에서 많이 보임 김아중 마지막 드라마 2022년 유동근 마지막 드라마 2022년. 그마저도 특별출연이라 사실상 2019년이 마지막 김사랑 마지막 드라마 2021년 최근 10년간 결혼도 안 하고 영화 드라마 단 3개 김승우 마지막 영화 2020년. 그것도 단편 영화여서 사실상 2016년이 마지막 현재 한국리틀야구연맹 회장으로 재직 중이다 전인화 마지막 드라마 2020년. 금사월 삼광빌라 이후 없다. 부부가 쌍으로 과작하고 있음 한예슬 마지막 드라마 2019년 윤은혜 마지막 드라마 2019년. 그마저도 단막극이라 사실상 2018년 배우보다 가수로 더 먼저 복귀하고 말았다. 다시 베이비복스 윤은혜로 돌아왔다 고준희 마지막 드라마 2019년. 억까당해서 필모가 끊긴 것도 있고 찍어놓은 중국 드라마가 방영을 못하고 있기도 하다. 예능은 많이 나오고 있긴 한데 서신애 마지막 영화 2018년. 20살 이후 아무것도 없다 강혜정 마지막 드라마 2018년. 타블로 아내로 살아가고 있나 봄 고소영 마지막 드라마 2017년. 그것도 10년 만에 복귀작이었음 장동건도 요즘 너무 덜 찍고 있다 성유리 마지막 드라마 2016년 배우보다 핑클 복귀가 더 빨라지고 말았다 이미연 마지막 영화 2016년 그리고 이 분야의 끝판왕 원빈 마지막 영화 2010년 아저씨 이후 16년째 필모 없음. 김새론이 성인 되고 죽은 후에도 여전히 0개. 그 와중에 광고는 꼬박꼬박 찍는다. 이럴 거면 공식 은퇴선언을 해라 이나영은 올해 드라마 나왔음 여배우들이 마의 40대에 진입하게 되니까 더 이상 젊은 역할이 어려워져서 작품을 더 찍기 어려워지는 건가 코로나 이후 드라마 제작환경이 더",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[상갤]이 3명 주연영화 만들면 마블 개같이 부활임",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491963&_dcbest=1&page=1",
-      "body": "TEAM RED 출처: 상업영화 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[한갤]역대 최악의 무대가 됐다는 베스티 연말 가요대축제",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491961&_dcbest=1&page=1",
-      "body": "전현무 x 베스티 ㄷㄷ - dc official App - 욕 ㅈㄴ 먹는 중이라는 전현무 역주행으로 극적으로 부활하며 연말 가요대축제까지 출연하게 된 베스티 근데 무대 후반부 전혀 맥락없는 전현무 출연에 갑분싸 https://www.youtube.com/watch?v=THJKxDbLYYw 유튜브 영상 댓글 반응은 상당히 안좋음 출처: 한국 여자아이돌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[실갤]솔직히 생리 하는거 좀 멋있는거 같음",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491960&_dcbest=1&page=1",
-      "body": "피 흘리면서 난폭해지고 공격력 스탯 상승한다는 점이나 자체 디버프 걸리는 거 뭔가 버서커 같아서 간지남 출처: 실버 팰리스 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[특갤]카이스트가 생각하는 마지막까지 남을 능력",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491957&_dcbest=1&page=1",
-      "body": "맞는거 같음? 출처: 특이점이 온다 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[국갤]한은 세종도 아니고 전라북도 가는거 알고있었냐???",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491955&_dcbest=1&page=1",
-      "body": "한국은행법 일부개정법률안(이성윤의원 등 10인) 올해 9월달에 올라온 개정안인데 세종으로 이전하는 척 밑밥 깔아놓고는 속내는 전라도였음 ㅋㅋㅋㅋ 출처: 국민의힘 비대위 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[국갤]\"삼권분립, 시험 보려 외운 것 아냐\"…10대들은 왜 목소리를 냈나",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491953&_dcbest=1&page=1",
-      "body": "https://naver.me/GYDQyznf \"삼권분립, 시험 보려 외운 것 아냐\"…10대들은 왜 목소리를 냈나 신유림 기자, 조윤희 인턴기자 = \"청소년이라고 사회 문제에 대하여 침묵할 필요는 없다고 생각합니다. 청소년들도 대한민국의 국민이고 미래 구성원입니다.\" 조희대 대법원장 탄핵에 반대하는 청소년들이 모인 카카오톡 오픈 naver.me 20 일 뉴시스 취재에 따르면 대전에 거주하는 고등학생 손성우( 18 )군이 추진하는 '전국청소년탄핵반대시국선언'에는 지난 18 일 기준 중학교 1학년부터 고등학교 3학년까지 전국 청소년 59 명이 이름을 올렸다. - \"삼권분립, 시험 보려 외운 것 아냐\"…10대들은 왜 목소리를 냈나 출처: 국민의힘 비대위 갤러리 [원본 보기]",
+      "title": "[진갤]고려대 결국 고발당했다고해",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492287&_dcbest=1&page=1",
+      "body": "ㅋㅋㅋㅋㅋㅋㅋㅋ 아 개웃겨 - dc official App 출처: 진보보수정치 갤러리 [원본 보기]",
       "top_comments": []
     },
     {
@@ -275,86 +275,86 @@
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "아직도 나는 트위터가 어렵다",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804013",
-      "body": "대체 대한민국에선 무슨일이 일어나고 있는거냐 ㄷㄷㄷㄷㄷㄷㄷㄷㄷ",
+      "title": "MCU) 둠스데이보다 더 재밌는거",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809710",
+      "body": "우주닌자 고무즈 1967 의 악마박사",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "버튜버) 난 이 노래의 콜을 넣을 줄 모른다",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804012",
-      "body": "아이돌 스타터 팩 뭔가 라이브에서 자주 부른다는 건 아는데 콜을 넣는 건 꿈도 못 꿈 ㅋㅋㅋ",
+      "title": "드래곤 슬레이어는 누가 상대하지?",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809709",
+      "body": "드래곤도 죽이는 능력자면드래곤 슬레이어 슬레이어가 필요한것 아닐까",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "로맨싱 사가가 자유도가 높다 하지만",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804009",
-      "body": "솔직히 공략안보고 하면 진짜 ㅈ되는 게임임 자유로 무기 고를 수 있지만 숙련도 시스템상 2가지 정도 무기와 한가지 술 위주로 해야함 적은 최소로 만나야 하면서 성장도 행운이따라줘야",
+      "title": "한겨울에 역지사지를 배우신 태국 스님",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809708",
+      "body": "울 나라에서 한 겨울에 벗으면 춥지ㅋㅋㅋㅋ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "서울이 북한이랑 가까운게 엄청난 리스크 맞음? (2)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804008",
-      "body": "요즘같은 시대에 아이언돔도 있고 사드같은 요격 미사일을 생각하면 딱히 두렵진 않을거 같은데50년대 그 박물관 움직이는급 군대 끌고 서울이 아니라 의정부도 못오고 막히지 않을까 러시",
+      "title": "마작파이트걸) 토라코 낙서 (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809707",
+      "body": "https x com stream reyan status 2134778220096663809 a Lg WcklX AckaKersAA s 19빵댕이",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "죠죠) 애니팀 제발 이프좀 풀어주세요",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804006",
-      "body": "감독님 이런 개쩌는 원화를 그리셨으면 뒷장도 그려달란 말입니다요젊은 조셉 보여줘",
+      "title": "마법동경)복장이 너무 야한 악의 마법소녀",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809704",
+      "body": "마법동경 복장이 너무 야한 악의 마법소녀",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "지피티 오픈아이 미친 돈독오른 ㄱㄴ들이네",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804005",
-      "body": "여태 한도를 신경쓴적없는 라이트 유저였는데work랑 합쳐니까 뭐 질문하면 4 씩 빠지는데 뭐임 6 3 말고 6 2 쓰면 좀 나을려나",
+      "title": "버튜버) 뭔가 허전하다 랬는데",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809703",
+      "body": "기자재 문제로 아사미오 취소됬구나 참",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "디케이드: 둠즈데이보고 올께 (1)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804002",
-      "body": "https x com MAAAAAAAASAHIRO status 2134552243278127476 a qFntEucDX7KAER7e l0 s 20",
+      "title": "마비m)시크한눈 눈 튀어나가는건 언제 고쳐주지...?",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809702",
+      "body": "대체 언제고쳐줘 진심 이대로 영원히 놔둘거라고",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "실버팰리스) 뭐야 이건 또 ㅋㅋㅋㅋ",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804001",
-      "body": "말 조작감 ㅈ나 구리다싶더니이런거 넣을려고 그랬냐 ㅋㅋㅋ",
+      "title": "블루아카) 한국에서 수출된 훌륭한 문화. (1)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809697",
+      "body": "블루아카 한국에서 수출된 훌륭한 문화",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "관리자의 숙명.루리",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804000",
-      "body": "둠스데이 후기글 중ㅋㅋㅋㅋㅋ큰 힘에는 큰 스포가 따른다 ㅎㅎㅎㅎ",
+      "title": "국내 성우의 연기에 대해서는 성우보다 (3)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809696",
+      "body": "뭔가 지시하는 쪽에서 솔직히 문제가있던게 아닐까도 생각하는 부분이 있음 이쪽에서는 감정이 복받치거나 아니면 화가 났거나 그런것도 있는데 성우가 연기하는 부분에서 표현가능 한데 원본",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "\"진구야 네 글에는 심각한 문제점이 있어\"",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803998",
-      "body": "TS 노맨스 태그 달아놓고서 은근슬쩍 백합각은 보고 있는거 말이야 그냥 좀 찐한 우정인데",
+      "title": "누가 애니메이션 그려주면 좋겠다… (3)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809695",
+      "body": "단편으로 구상한 스토리에AI딸깍으로 키 일러스트를 뽑긴 랬는데솔직히 AI생성물 그대로 오픈하기에는AI생성물에 대한 인식도 좀 그렇고 일단은 참고용으로만 갈무리 해놨는데 스토리보드 ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "MCU)스포/둠관련 가장 웃겼던 평가 (2)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803997",
-      "body": "리드 말고 다른 인간들은 개미새끼로 보는데 리드가 판포가족을 좋아하니 자기도 챙겨준다 하는거 ㅋㅋㅋ비스트 굳이 죽인것도 가아아암히 니가 리드랑 같이 프로젝트를 진행해 였단거 아니였",
+      "title": "가요대축제 전현무가 욕먹고있는 이유 (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809694",
+      "body": "다 된 베스티에 전현무 뿌려서라는게 웃기네ㅋㅋㅋㅋ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "인방)3보 1esc",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803996",
-      "body": "https youtu be eJIKnse6K04 si xT hRmZpxuPkqG P더 시키고 싶어서 공유하는 영상",
+      "title": "MCU)첫주 흥행 기록 2위를 달성한 둠스데이 (3)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77809692",
+      "body": "엔겜이 워낙 넘사벽이라 그렇지 인워 노웨이홈 브랜뉴데이보다 더 높은 순위",
       "top_comments": []
     }
   ]
