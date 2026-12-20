@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_kst": "2026-12-20 17:19:08 KST",
+  "updated_kst": "2026-12-20 17:36:45 KST",
   "total_count": 48,
   "counts": {
     "dcbest": 35,
@@ -9,7 +9,7 @@
     "ruliweb": 12
   },
   "collected_counts": {
-    "dcbest": 37,
+    "dcbest": 38,
     "arcalive": 0,
     "dogdrip": 1,
     "ruliweb": 12
@@ -21,6 +21,27 @@
     "published_exclusion_count": 139
   },
   "posts": [
+    {
+      "source": "디시인사이드 실베",
+      "title": "[상갤]마지막 장면은 마블 찐팬들이라면 좋아할 수밖에 없음.",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492027&_dcbest=1&page=1",
+      "body": "난 극장에서 기립박수침. 출처: 상업영화 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[디갤]서도호 전시 함께 보기 (20장)",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492025&_dcbest=1&page=1",
+      "body": "그 조차도 너무 먼 길임이 분명했지만 지금 내겐 짧은 거리였어 출처: 디지털 사진 갤러리 [원본 보기]",
+      "top_comments": []
+    },
+    {
+      "source": "디시인사이드 실베",
+      "title": "[싱갤]싱글벙글 360억 기부하고 저격 당한 커플",
+      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=492022&_dcbest=1&page=1",
+      "body": "싱어송라이터 테일러 스위프트 NFL 선수 트래비스 켈시 최근에 결혼하면서 결혼 기념으로 360억 기부함 그걸 본 미국 유명 잡지 배니티 페어가 저격 시작 그들의 재산에 비하면 평범한 뉴욕커가 140만원 기부하고 생색내는 꼴이라고 비판 결국 그 기자는 팬들에게 살해 협박 엔딩 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
+      "top_comments": []
+    },
     {
       "source": "디시인사이드 실베",
       "title": "[블갤]쿄마 미쿠루 ufc 오퍼 거절",
@@ -246,27 +267,6 @@
       "top_comments": []
     },
     {
-      "source": "디시인사이드 실베",
-      "title": "[한갤]예산 뭔가 조용하게 힐링하기 좋넹",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491952&_dcbest=1&page=1",
-      "body": "오늘 날씨 ㅆㅅㅌㅊ - dc official App 출처: 한국 주식 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[싱갤]안싱글벙글 일본인들이 화가 잔뜩 난 이유...jpg",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491950&_dcbest=1&page=1",
-      "body": "멜라니아 트럼프가 올린 G20 정상회의 기념 사진들... 마지막 사진이 문제였는데... 다카이치가 아무리 찾아봐도 없었다고함 알고보니 사진을 이렇게 찍어놓은거... (대머리 뒤에) 다카이치 반대자들조차 어이가 없다고 분노 중이라고함... 출처: 싱글벙글 지구촌 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
-      "source": "디시인사이드 실베",
-      "title": "[코갤]美, 10조 송금은 마러라고 회담 '입장료' ㅋㅋㅋ",
-      "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=491948&_dcbest=1&page=1",
-      "body": "10조 송금하고 회담 잡았는데, 밥도 못 얻어 먹고 30분 영어로 벌 서고 ㅋㅋㅋㅋㅋ 호구도 이런 호구가 美싱크탱크 이재명 대통령과 도널드 트럼프 미국 대통령의 마러라고 정상회담을 앞두고 삼성전자의 대규모 대미 반도체 투자가 회담 성사를 위한 사실상의 ‘입장료’였다는 미국 전문가의 분석이 나왔다. 이 대통령은 이번 회담에서 전시작 n.news.naver.com 美싱크탱크 이훈철 특파원 = 이재명 대통령과 도널드 트럼프 미국 대통령의 마러라고 정상회담을 앞두고, 삼성전자의 대규모 대미 투자 발표가 사실상 회담 성사를 위한 '입장료'(cost of admittance)였다는 미국 전문가 n.news.naver.com 긴급히 낸 입장료라.... 국산 터빈 참여도 '빈칸' 으로 졸속.... 출처: 코스피 갤러리 [원본 보기]",
-      "top_comments": []
-    },
-    {
       "source": "개드립 인기글",
       "title": "개드립 이용 규칙과 공지",
       "url": "https://www.dogdrip.net/46427713",
@@ -275,86 +275,86 @@
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "명조) 급하게 전투이벤트 깰 사람을 위한 빠른 공략 추천",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803838",
-      "body": "https arca live b wutheringwaves 192597056아카쪽 공략인데 공략대로 하면 걍 기본 보상은 순식간에 다 타먹기 가능 이거 덕에 급하게 시작한 이벤트 ",
+      "title": "아직도 나는 트위터가 어렵다",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804013",
+      "body": "대체 대한민국에선 무슨일이 일어나고 있는거냐 ㄷㄷㄷㄷㄷㄷㄷㄷㄷ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "실버팰리스) 근데 배경이 배경이라 그런가",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803837",
-      "body": "갑자기 내 마음이 붉게 물드는거 같아이 망할놈 사람을 LS주머니로 쓴건가",
+      "title": "버튜버) 난 이 노래의 콜을 넣을 줄 모른다",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804012",
+      "body": "아이돌 스타터 팩 뭔가 라이브에서 자주 부른다는 건 아는데 콜을 넣는 건 꿈도 못 꿈 ㅋㅋㅋ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "마비m)대충 신스킬 탑블레이듀 운용하는 느낌",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803836",
-      "body": "듀의 신스킬인 짬푸대쉬 근데 하는짓봐선 탑블레이드임 역시나 마비애미 개발진들의 조잡한 능력덕에 그 긴거 가 되어버린 설명을 요약하면 신스킬 메카니즘은 대충 이럼1 점프 대시 일반형",
+      "title": "로맨싱 사가가 자유도가 높다 하지만",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804009",
+      "body": "솔직히 공략안보고 하면 진짜 ㅈ되는 게임임 자유로 무기 고를 수 있지만 숙련도 시스템상 2가지 정도 무기와 한가지 술 위주로 해야함 적은 최소로 만나야 하면서 성장도 행운이따라줘야",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "마비m) 키우기 모드 질문 하나..",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803835",
-      "body": "방치하던 부캐 하나 사이드 퀘 재껴두고 일단 스토리만 다 밀었는데 키우기 모드 켜놓으면 클리어 안한 난이도의 던젼 사냥터들 동전 공물생기는 대로 클리어 해줌 배터리는 다른 캐릭들로",
+      "title": "서울이 북한이랑 가까운게 엄청난 리스크 맞음? (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804008",
+      "body": "요즘같은 시대에 아이언돔도 있고 사드같은 요격 미사일을 생각하면 딱히 두렵진 않을거 같은데50년대 그 박물관 움직이는급 군대 끌고 서울이 아니라 의정부도 못오고 막히지 않을까 러시",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "페이트) 엑스트라 데모 어느 버전으로 했음?",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803834",
-      "body": "스위치 2 vs 스팀 vs 플스5어느쪽임 난 스위치로 했는데 약간 프레임 저하 생기는거랑거리 멀어진 캐릭터 찰흙 되거나 모델링 살짝 깨지는거이게 스위치 2 문제인지 아님 다른 쪽은",
+      "title": "죠죠) 애니팀 제발 이프좀 풀어주세요",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804006",
+      "body": "감독님 이런 개쩌는 원화를 그리셨으면 뒷장도 그려달란 말입니다요젊은 조셉 보여줘",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "MCU)스포)어떻게든 실드쳐주고 싶은데...",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803833",
-      "body": "그래서 왜 멀티버스 규모의 어벤져스 이벤트인데 영화에 등장시킨 히어로가 요것뿐임 당장 멀티버스 이슈를 겪은 닥스 스칼렛위치 스파이디 로키 이런 애들은 아예 철저히 배제되었고그나마 ",
+      "title": "지피티 오픈아이 미친 돈독오른 ㄱㄴ들이네",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804005",
+      "body": "여태 한도를 신경쓴적없는 라이트 유저였는데work랑 합쳐니까 뭐 질문하면 4 씩 빠지는데 뭐임 6 3 말고 6 2 쓰면 좀 나을려나",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "가면라이더)둠스데이가 디케이드 같다 하니 본인이 보러 왔네",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803831",
-      "body": "하도 사람들이 둠스데이 보면서 디케이드 생각났다 해서 반응 하더니보고 온다는 마사히로",
+      "title": "디케이드: 둠즈데이보고 올께 (1)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804002",
+      "body": "https x com MAAAAAAAASAHIRO status 2134552243278127476 a qFntEucDX7KAER7e l0 s 20",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "여성 유튜버에게 군필 의혹이 생긴 이유 (4)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803825",
-      "body": "가조기가 뭐임 ar15는 뭔데 m4 a4는 아는데 여기서 알아들을 수 있는 게 k2 총이랑 벡터 엑셀러레이터 뿐이군",
+      "title": "실버팰리스) 뭐야 이건 또 ㅋㅋㅋㅋ",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804001",
+      "body": "말 조작감 ㅈ나 구리다싶더니이런거 넣을려고 그랬냐 ㅋㅋㅋ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "소전2)음악회 입장했다",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803824",
-      "body": "국내 행사 할때는 K2가 열일하는것 같음역시 한국 소전의 딸임",
+      "title": "관리자의 숙명.루리",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77804000",
+      "body": "둠스데이 후기글 중ㅋㅋㅋㅋㅋ큰 힘에는 큰 스포가 따른다 ㅎㅎㅎㅎ",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "하미가 버튜버라고 어그로 끄는 애들 보면",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803823",
-      "body": "하미팬도 아니고 버튜버팬도 아니고그냥 자기가 관심없다고 아무생각없이 어그로 끄는 애들 밖에 없더라",
+      "title": "\"진구야 네 글에는 심각한 문제점이 있어\"",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803998",
+      "body": "TS 노맨스 태그 달아놓고서 은근슬쩍 백합각은 보고 있는거 말이야 그냥 좀 찐한 우정인데",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "의외로 중국 공안이 아직도 쓰고있는거 (1)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803822",
-      "body": "79식 mod3 개장해서 mcx 스타일 섀시얹고 아직도 쓰는중그만 죽여줘 ㅅㅂ 반세기째 쓰고있잖아ㅋㅋㅋㄱㄲㄱㄱㄱㅋ",
+      "title": "MCU)스포/둠관련 가장 웃겼던 평가 (2)",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803997",
+      "body": "리드 말고 다른 인간들은 개미새끼로 보는데 리드가 판포가족을 좋아하니 자기도 챙겨준다 하는거 ㅋㅋㅋ비스트 굳이 죽인것도 가아아암히 니가 리드랑 같이 프로젝트를 진행해 였단거 아니였",
       "top_comments": []
     },
     {
       "source": "루리웹 유머 게시판",
-      "title": "곰을 무서워할 필요가 없는 이유. (2)",
-      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803820",
-      "body": "인간에겐 12게이지 슬러그탄이 있기 때문",
+      "title": "인방)3보 1esc",
+      "url": "https://bbs.ruliweb.com/community/board/300143/read/77803996",
+      "body": "https youtu be eJIKnse6K04 si xT hRmZpxuPkqG P더 시키고 싶어서 공유하는 영상",
       "top_comments": []
     }
   ]
