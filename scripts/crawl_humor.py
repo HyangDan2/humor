@@ -19,10 +19,25 @@ EXCLUDE_KW = ["대통령", "민주당", "국힘", "국민의힘", "이재명", "
 def is_clean(title: str) -> bool:
     return not any(k in title for k in EXCLUDE_KW)
 
-def get_response(url, **kwargs):
-    response = requests.get(url, **kwargs)
-    response.raise_for_status()
-    return response
+def get_response(url, retries=2, backoff=2.0, **kwargs):
+    last_exc = None
+    for attempt in range(retries + 1):
+        try:
+            response = requests.get(url, **kwargs)
+            if 500 <= response.status_code < 600 and attempt < retries:
+                time.sleep(backoff * (2 ** attempt))
+                continue
+            response.raise_for_status()
+            return response
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last_exc = exc
+            if attempt < retries:
+                time.sleep(backoff * (2 ** attempt))
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+    raise RuntimeError(f"Unexpected fetch failure: {url}")
 
 
 def post_key(url):
@@ -228,7 +243,7 @@ def ruliweb_preview(html):
 
 def crawl_ruliweb(limit=12, max_details=24, published=frozenset()):
     posts = []
-    opts = {"headers": RULIWEB_HEADERS, "timeout": 10, "allow_redirects": False}
+    opts = {"headers": RULIWEB_HEADERS, "timeout": 20, "allow_redirects": False}
     try:
         robots = RobotFileParser()
         rp = get_response(RULIWEB_HOME + "/robots.txt", **opts)
@@ -250,7 +265,7 @@ def crawl_ruliweb(limit=12, max_details=24, published=frozenset()):
             attempted += 1
             time.sleep(max(0.65, robots.crawl_delay(RULIWEB_BOT) or 0))
             try:
-                detail = get_response(url, **opts)
+                detail = get_response(url, retries=1, **opts)
                 if detail.status_code != 200:
                     continue
             except requests.HTTPError as exc:
